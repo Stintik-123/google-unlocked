@@ -42,6 +42,8 @@
       noSource: 'источник не указан',
       userSource: 'ваш список',
       hidden: (n) => `скрыто: ${n}`,
+      feedback: 'Не согласны с тем, что сайт небезопасный, или хотите помочь? ',
+      feedbackLink: 'Создайте issue на GitHub',
     },
     uk: {
       title: 'Сайти, видалені з видачі за скаргами DMCA',
@@ -72,6 +74,8 @@
       noSource: 'джерело не вказано',
       userSource: 'ваш список',
       hidden: (n) => `приховано: ${n}`,
+      feedback: 'Не згодні з тим, що сайт небезпечний, або хочете допомогти? ',
+      feedbackLink: 'Створіть issue на GitHub',
     },
     en: {
       title: 'Sites removed from results by DMCA complaints',
@@ -102,6 +106,8 @@
       noSource: 'no source given',
       userSource: 'your list',
       hidden: (n) => `hidden: ${n}`,
+      feedback: 'Disagree with a site being rated unsafe, or want to help? ',
+      feedbackLink: 'Open an issue on GitHub',
     },
   };
 
@@ -687,6 +693,17 @@
         });
         block.appendChild(foot);
       }
+
+      const feedback = el(doc, 'div', { style: MUTED + 'margin-top:8px;font-size:12px;' });
+      feedback.appendChild(doc.createTextNode(t.feedback));
+      feedback.appendChild(el(doc, 'a', {
+        href: 'https://github.com/Stintik-123/google-unlocked/issues/new',
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        style: 'color:inherit;text-decoration:underline;',
+        text: t.feedbackLink,
+      }));
+      block.appendChild(feedback);
     }
 
     async function ensureCached(id) {
