@@ -2,14 +2,14 @@
 
 [Русская версия](README.md) · English
 
-An extension for Firefox, Chrome and Edge. In Google results it shows the domains removed because of DMCA complaints: it reads the links to the Lumen complaints, collects the domains and adds a search link for each site. Results are cached for 30 days.
+An extension for Firefox (including Android), Chrome and Edge. In Google results it shows the domains removed because of DMCA complaints: it reads the links to the Lumen complaints, collects the domains and adds a search link for each site. Results are cached for 30 days.
 
-[![Downloads](https://img.shields.io/github/downloads/Magerko/google-unlocked/total?label=downloads&color=4caf50)](https://github.com/Magerko/google-unlocked/releases)
-[![Version](https://img.shields.io/github/v/release/Magerko/google-unlocked?label=version&color=ff9800)](https://github.com/Magerko/google-unlocked/releases/latest)
-[![Stars](https://img.shields.io/github/stars/Magerko/google-unlocked?style=flat&label=stars&color=ff9800)](https://github.com/Magerko/google-unlocked/stargazers)
-[![Forks](https://img.shields.io/github/forks/Magerko/google-unlocked?style=flat&label=forks&color=4caf50)](https://github.com/Magerko/google-unlocked/forks)
-[![Updated](https://img.shields.io/github/last-commit/Magerko/google-unlocked?label=updated&color=607d8b)](https://github.com/Magerko/google-unlocked/commits/main)
-![Firefox 128+, Chrome, Edge](https://img.shields.io/badge/Firefox%20128%2B%20%7C%20Chrome%20%7C%20Edge-0078d4)
+[![Downloads](https://img.shields.io/github/downloads/Stintik-123/google-unlocked/total?label=downloads&color=4caf50)](https://github.com/Stintik-123/google-unlocked/releases)
+[![Version](https://img.shields.io/github/v/release/Stintik-123/google-unlocked?label=version&color=ff9800)](https://github.com/Stintik-123/google-unlocked/releases/latest)
+[![Stars](https://img.shields.io/github/stars/Stintik-123/google-unlocked?style=flat&label=stars&color=ff9800)](https://github.com/Stintik-123/google-unlocked/stargazers)
+[![Forks](https://img.shields.io/github/forks/Stintik-123/google-unlocked?style=flat&label=forks&color=4caf50)](https://github.com/Stintik-123/google-unlocked/forks)
+[![Updated](https://img.shields.io/github/last-commit/Stintik-123/google-unlocked?label=updated&color=607d8b)](https://github.com/Stintik-123/google-unlocked/commits/main)
+![Firefox 128+, Android 142+, Chrome, Edge](https://img.shields.io/badge/Firefox%20128%2B%20%7C%20Android%20142%2B%20%7C%20Chrome%20%7C%20Edge-0078d4)
 [![Telegram](https://img.shields.io/badge/Telegram-%40magerdev1-26A5E4?logo=telegram&logoColor=white)](https://t.me/magerdev1)
 
 News and updates are in the Telegram channel [@magerdev1](https://t.me/magerdev1).
@@ -20,14 +20,17 @@ Google hides some results because of DMCA complaints, and in some result pages i
 
 ## Download and install
 
-All files are on the [Releases](https://github.com/Magerko/google-unlocked/releases) page. `<version>` in a file name stands for the version number, for example `2.4.1`.
+The official build for Firefox and Firefox for Android is in the Mozilla catalog: [Google Unlocked on addons.mozilla.org](https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/). Other files are on the [Releases](https://github.com/Stintik-123/google-unlocked/releases) page. `<version>` in a file name stands for the version number, for example `2.4.3`.
 
 | Browser | File | How to install |
 | --- | --- | --- |
+| Firefox 128+ | [addons.mozilla.org](https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/) | Open the page and click **"Add to Firefox"**. The build is signed by Mozilla, no `about:config` changes needed. |
+| Firefox for Android 142+ | [addons.mozilla.org](https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/) | Open the page in Firefox on your phone and click **"Add to Firefox"**. Automatic captcha solving is not available on Android, captchas have to be solved by hand. |
 | Chrome, Edge | `google-unlocked-<version>-chrome.zip` | Unpack the archive into a permanent folder. Open `chrome://extensions` (`edge://extensions` in Edge), turn on **Developer mode**, click **Load unpacked** and select the folder. There is no `.crx` because Chrome on Windows does not install a `.crx` that does not come from the store. |
-| Firefox 128+ | `google-unlocked-<version>-firefox-signed.xpi` | Signed by Mozilla, no `about:config` changes needed. `about:addons` → gear icon → **Install Add-on From File…** → select the `.xpi`. If you had 2.4.0 or older, remove it first: 2.4.1 has a different ID and settings do not carry over. For automatic captcha solving update the project and run `native/install.ps1` again. |
-| Firefox Nightly, Developer Edition | `google-unlocked-<version>.xpi` | Unsigned build for those who want to check it themselves: `xpinstall.signatures.required` = `false` in `about:config`. The signed file is usually easier. |
+| Firefox Nightly, Developer Edition | `google-unlocked-<version>.xpi` | Unsigned build for those who want to check it themselves: `xpinstall.signatures.required` = `false` in `about:config`. The build from addons.mozilla.org is usually easier. |
 | Tampermonkey, Violentmonkey | `google-unlocked.user.js` | Open the file in the manager and confirm the install. This is a reduced version without automatic captcha solving. |
+
+**If you had any version before 2.4.3**, remove it first: 2.4.3 has a different ID (`google-unlocked@stintik`) and settings do not carry over. For automatic captcha solving run `native/install.ps1` again after installing.
 
 **A Lumen token is NOT needed.** The extension works without it.
 
@@ -50,7 +53,7 @@ The extension works without the local handler too, but then the captcha has to b
 Download the repository through **Code → Download ZIP** and unpack it into a permanent folder, or use Git:
 
 ```powershell
-git clone https://github.com/Magerko/google-unlocked.git
+git clone https://github.com/Stintik-123/google-unlocked.git
 cd google-unlocked
 npm ci
 npm run build
@@ -70,10 +73,13 @@ After a Firefox restart the temporary add-on has to be loaded again. For a perma
 
 ### 2.1. Ready-made builds
 
-Ready packages can be downloaded without building from the [Releases](https://github.com/Magerko/google-unlocked/releases) page:
+The signed build for Firefox and Firefox for Android is published in the Mozilla catalog: [addons.mozilla.org](https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/).
 
-- `google-unlocked-<version>.xpi` — Firefox, installed as a permanent add-on;
+Other packages can be downloaded without building from the [Releases](https://github.com/Stintik-123/google-unlocked/releases) page:
+
+- `google-unlocked-<version>.xpi` — unsigned build for Firefox Nightly and Developer Edition;
 - `google-unlocked-<version>-chrome.zip` — Chrome / Edge, unpacked and loaded unpacked;
+- `google-unlocked.user.js` — userscript for Tampermonkey and Violentmonkey;
 - `SHA256SUMS.txt` — SHA-256 checksums of all files for integrity verification.
 
 The archives are built automatically: when a `v*` tag is pushed, the [`.github/workflows/release.yml`](.github/workflows/release.yml) workflow runs the tests, packs the `.xpi` and `.zip` straight from the tag's code and publishes them to Releases together with the checksums. The archive is therefore guaranteed to contain exactly what is in the repository at that tag — you can verify it by running the same `npm run build:artifacts` command on the same commit and comparing the sums in `SHA256SUMS.txt`. The build is reproducible: file times and line endings do not affect the archives. Matching sums need the same Node.js major version as the workflow (22), because the compression depends on it. The workflow refuses to release when the tag differs from the manifest version.
@@ -92,11 +98,11 @@ An unsigned `.xpi` only installs in Nightly / Developer Edition with signature c
 
 4. The signed file appears in `dist/signed/` and installs into regular Firefox via `about:addons` without changing any settings.
 
-The `--channel unlisted` flag means self-distribution (Self-distributed), not listing in the AMO catalog. The `google-unlocked@magerko` ID is preserved, so the local captcha handler keeps working.
+The `--channel unlisted` flag means self-distribution (Self-distributed), not listing in the AMO catalog. The `google-unlocked@stintik` ID is preserved, so the local captcha handler keeps working.
 
 To install the `.xpi` in Nightly as a permanent extension:
 
-1. Download the `.xpi` from the [Releases](https://github.com/Magerko/google-unlocked/releases) page or build it:
+1. Download the `.xpi` from the [Releases](https://github.com/Stintik-123/google-unlocked/releases) page or build it:
 
    ```powershell
    npm ci
@@ -107,9 +113,22 @@ To install the `.xpi` in Nightly as a permanent extension:
    Nightly and Developer Edition allow unsigned extensions; regular Firefox does not.
 3. Open `about:addons` → gear icon → **"Install Add-on From File…"** → select the `.xpi`.
 
-The extension keeps the ID `google-unlocked@magerko`, so the local captcha handler keeps working. Building the `.xpi` needs no Mozilla signing.
+The extension keeps the ID `google-unlocked@stintik`, so the local captcha handler keeps working. Building the `.xpi` needs no Mozilla signing.
 
 For Chrome unpack `google-unlocked-<version>-chrome.zip` and load the folder as an unpacked extension.
+
+### Firefox for Android
+
+The easiest way is to install from the catalog: open the [add-on page](https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/) in Firefox on your phone and click **"Add to Firefox"**. Firefox 142 or newer is required.
+
+Installing from a file also works, but the file must be signed by Mozilla (see 2.2):
+
+1. Download the signed `.xpi` to your phone.
+2. In Firefox open **Settings → About Firefox** and tap the logo five times.
+3. Open **Settings → Install extension from file** and select the `.xpi`.
+4. Confirm the install.
+
+The local captcha handler does not work on Android: there is no Native Messaging there, so captchas have to be solved by hand.
 
 ### Chrome / Edge
 
@@ -152,6 +171,8 @@ Do not move the project folder after installing the handler. If you did, run the
 4. After a successful check the extension returns to the results and continues loading. If the captcha fails, you can solve it by hand.
 
 If the results contain no links to Lumen complaints, the extension adds nothing. Without a researcher token you usually get the domains and the number of URLs, but not the full addresses of the removed pages.
+
+The service Lumen tab closes itself 20 seconds after the last request and is not restored the next time you start the browser.
 
 ## Interface language
 
@@ -276,11 +297,11 @@ All DOM output is built with `createElement` / `textContent` / `setAttribute`, w
 | No block in Google | The results must contain links to Lumen complaints. Reload the page after loading the extension. |
 | The captcha is not solved | Check the automatic solving checkbox and the last status in the settings. Solve it by hand if needed. |
 | A Lumen limit message | Wait for the time shown; reloading does not lift the limit. |
-| Firefox lost the extension after a restart | A temporary add-on is always lost. Install the signed `.xpi` from the Releases page. |
+| Firefox lost the extension after a restart | A temporary add-on is always lost. Install the build from [addons.mozilla.org](https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/). |
 
 For Firefox errors open `about:debugging` → Google Unlocked → **"Inspect"** → **"Console"**. In Chrome / Edge open the extensions page and the console of the Google Unlocked service worker.
 
-The ID of the stock Chrome / Edge build is `mifgnjonedpicacfieeabbfpffednjif`. If your ID differs, pass it to the installer with `-ExtensionId YOUR_ID`. Firefox uses `google-unlocked@magerko`.
+The ID of the stock Chrome / Edge build is `mifgnjonedpicacfieeabbfpffednjif`. If your ID differs, pass it to the installer with `-ExtensionId YOUR_ID`. Firefox uses `google-unlocked@stintik`.
 
 ## Updates and checks
 

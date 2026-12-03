@@ -2,14 +2,14 @@
 
 Русский · [English](README.en.md)
 
-Расширение для Firefox, Chrome и Edge. Показывает в Google домены, удалённые из выдачи по жалобам DMCA: читает ссылки на жалобы Lumen, собирает домены и добавляет ссылки для поиска по каждому сайту. Результаты сохраняются в кэше на 30 дней.
+Расширение для Firefox (включая Android), Chrome и Edge. Показывает в Google домены, удалённые из выдачи по жалобам DMCA: читает ссылки на жалобы Lumen, собирает домены и добавляет ссылки для поиска по каждому сайту. Результаты сохраняются в кэше на 30 дней.
 
-[![Скачивания](https://img.shields.io/github/downloads/Magerko/google-unlocked/total?label=%D1%81%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F&color=4caf50)](https://github.com/Magerko/google-unlocked/releases)
-[![Версия](https://img.shields.io/github/v/release/Magerko/google-unlocked?label=%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&color=ff9800)](https://github.com/Magerko/google-unlocked/releases/latest)
-[![Звёзды](https://img.shields.io/github/stars/Magerko/google-unlocked?style=flat&label=%D0%B7%D0%B2%D1%91%D0%B7%D0%B4%D1%8B&color=ff9800)](https://github.com/Magerko/google-unlocked/stargazers)
-[![Форки](https://img.shields.io/github/forks/Magerko/google-unlocked?style=flat&label=%D1%84%D0%BE%D1%80%D0%BA%D0%B8&color=4caf50)](https://github.com/Magerko/google-unlocked/forks)
-[![Обновлено](https://img.shields.io/github/last-commit/Magerko/google-unlocked?label=%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE&color=607d8b)](https://github.com/Magerko/google-unlocked/commits/main)
-![Firefox 128+, Chrome, Edge](https://img.shields.io/badge/Firefox%20128%2B%20%7C%20Chrome%20%7C%20Edge-0078d4)
+[![Скачивания](https://img.shields.io/github/downloads/Stintik-123/google-unlocked/total?label=%D1%81%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F&color=4caf50)](https://github.com/Stintik-123/google-unlocked/releases)
+[![Версия](https://img.shields.io/github/v/release/Stintik-123/google-unlocked?label=%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&color=ff9800)](https://github.com/Stintik-123/google-unlocked/releases/latest)
+[![Звёзды](https://img.shields.io/github/stars/Stintik-123/google-unlocked?style=flat&label=%D0%B7%D0%B2%D1%91%D0%B7%D0%B4%D1%8B&color=ff9800)](https://github.com/Stintik-123/google-unlocked/stargazers)
+[![Форки](https://img.shields.io/github/forks/Stintik-123/google-unlocked?style=flat&label=%D1%84%D0%BE%D1%80%D0%BA%D0%B8&color=4caf50)](https://github.com/Stintik-123/google-unlocked/forks)
+[![Обновлено](https://img.shields.io/github/last-commit/Stintik-123/google-unlocked?label=%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE&color=607d8b)](https://github.com/Stintik-123/google-unlocked/commits/main)
+![Firefox 128+, Android 142+, Chrome, Edge](https://img.shields.io/badge/Firefox%20128%2B%20%7C%20Android%20142%2B%20%7C%20Chrome%20%7C%20Edge-0078d4)
 [![Telegram](https://img.shields.io/badge/Telegram-%40magerdev1-26A5E4?logo=telegram&logoColor=white)](https://t.me/magerdev1)
 
 Новости и обновления — в Telegram-канале [@magerdev1](https://t.me/magerdev1).
@@ -20,14 +20,17 @@ Google скрывает часть результатов по жалобам DM
 
 ## Скачать и поставить
 
-Все файлы лежат на странице [Releases](https://github.com/Magerko/google-unlocked/releases). Вместо `<версия>` в имени файла стоит номер версии, например `2.4.1`.
+Официальная сборка для Firefox и Firefox для Android — в каталоге Mozilla: [Google Unlocked на addons.mozilla.org](https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/). Остальные файлы лежат на странице [Releases](https://github.com/Stintik-123/google-unlocked/releases). Вместо `<версия>` в имени файла стоит номер версии, например `2.4.3`.
 
 | Браузер | Файл | Как поставить |
 | --- | --- | --- |
+| Firefox 128+ | [addons.mozilla.org](https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/) | Откройте страницу и нажмите **«Добавить в Firefox»**. Сборка подписана Mozilla, `about:config` менять не нужно. |
+| Firefox для Android 142+ | [addons.mozilla.org](https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/) | Откройте страницу в Firefox на телефоне и нажмите **«Добавить в Firefox»**. Автоматическое решение капчи на Android недоступно, капчу нужно проходить вручную. |
 | Chrome, Edge | `google-unlocked-<версия>-chrome.zip` | Распакуйте архив в постоянную папку. Откройте `chrome://extensions` (в Edge — `edge://extensions`), включите **«Режим разработчика»**, нажмите **«Загрузить распакованное»** и выберите папку. Файла `.crx` нет: Chrome на Windows не ставит `.crx` не из магазина. |
-| Firefox 128+ | `google-unlocked-<версия>-firefox-signed.xpi` | Файл подписан Mozilla, `about:config` менять не нужно. `about:addons` → шестерёнка → **«Установить дополнение из файла…»** → выберите `.xpi`. Если стояла версия 2.4.0 или старше, сначала удалите её: у 2.4.1 другой ID, настройки не переносятся. Для автокапчи обновите проект и снова запустите `native/install.ps1`. |
-| Firefox Nightly, Developer Edition | `google-unlocked-<версия>.xpi` | Неподписанная сборка для тех, кто хочет проверить её сам: `xpinstall.signatures.required` = `false` в `about:config`. Обычно удобнее подписанный файл. |
+| Firefox Nightly, Developer Edition | `google-unlocked-<версия>.xpi` | Неподписанная сборка для тех, кто хочет проверить её сам: `xpinstall.signatures.required` = `false` в `about:config`. Обычно удобнее сборка с addons.mozilla.org. |
 | Tampermonkey, Violentmonkey | `google-unlocked.user.js` | Откройте файл в менеджере и подтвердите установку. Это упрощённый вариант без автоматического решения капчи. |
+
+**Если стояла любая версия до 2.4.3**, сначала удалите её: в 2.4.3 другой ID (`google-unlocked@stintik`), настройки не переносятся. Для автокапчи после установки снова запустите `native/install.ps1`.
 
 **Токен Lumen НЕ нужен.** Расширение работает без него.
 
@@ -50,7 +53,7 @@ Google скрывает часть результатов по жалобам DM
 Скачайте репозиторий через **Code → Download ZIP** и распакуйте в постоянную папку или используйте Git:
 
 ```powershell
-git clone https://github.com/Magerko/google-unlocked.git
+git clone https://github.com/Stintik-123/google-unlocked.git
 cd google-unlocked
 npm ci
 npm run build
@@ -70,10 +73,13 @@ npm run build
 
 ### 2.1. Готовые сборки для скачивания
 
-Готовые пакеты можно скачать без сборки на странице [Releases](https://github.com/Magerko/google-unlocked/releases):
+Подписанная сборка для Firefox и Firefox для Android публикуется в каталоге Mozilla: [addons.mozilla.org](https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/).
 
-- `google-unlocked-<версия>.xpi` — Firefox, ставится как постоянное дополнение;
+Остальные пакеты можно скачать без сборки на странице [Releases](https://github.com/Stintik-123/google-unlocked/releases):
+
+- `google-unlocked-<версия>.xpi` — неподписанная сборка для Firefox Nightly и Developer Edition;
 - `google-unlocked-<версия>-chrome.zip` — Chrome / Edge, распаковывается и загружается распакованным;
+- `google-unlocked.user.js` — userscript для Tampermonkey и Violentmonkey;
 - `SHA256SUMS.txt` — суммы SHA-256 всех файлов для проверки целостности.
 
 Архивы собираются автоматически: при пуше тега `v*` workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) прогоняет тесты, собирает `.xpi` и `.zip` прямо из кода тега и публикует их в Releases вместе с суммами. Так внутри архива гарантированно ровно то, что лежит в репозитории на этом теге, — это можно проверить, собрав пакеты той же командой `npm run build:artifacts` из того же коммита и сравнив суммы в `SHA256SUMS.txt`. Сборка воспроизводима: время файлов и окончания строк на архив не влияют. Для совпадения сумм нужна та же основная версия Node.js, что в workflow (22): от неё зависит сжатие. Workflow отказывается выпускать релиз, если тег не совпадает с версией в манифесте.
@@ -92,11 +98,11 @@ npm run build
 
 4. Готовый подписанный файл появится в `dist/signed/` и ставится в обычный Firefox через `about:addons` без изменения настроек.
 
-Ключ `--channel unlisted` означает самостоятельное распространение (Self-distributed), а не публикацию в каталоге AMO. ID `google-unlocked@magerko` сохраняется, поэтому локальный обработчик капчи продолжает работать.
+Ключ `--channel unlisted` означает самостоятельное распространение (Self-distributed), а не публикацию в каталоге AMO. ID `google-unlocked@stintik` сохраняется, поэтому локальный обработчик капчи продолжает работать.
 
 Чтобы поставить `.xpi` в Nightly как постоянное расширение:
 
-1. Скачайте `.xpi` со страницы [Releases](https://github.com/Magerko/google-unlocked/releases) или соберите его:
+1. Скачайте `.xpi` со страницы [Releases](https://github.com/Stintik-123/google-unlocked/releases) или соберите его:
 
    ```powershell
    npm ci
@@ -107,9 +113,22 @@ npm run build
    Nightly и Developer Edition разрешают неподписанные расширения; обычный Firefox — нет.
 3. Откройте `about:addons` → иконка шестерёнки → **«Установить дополнение из файла…»** → выберите `.xpi`.
 
-Расширение сохранит ID `google-unlocked@magerko`, поэтому локальный обработчик капчи продолжит работать. Сборка `.xpi` не требует подписи Mozilla.
+Расширение сохранит ID `google-unlocked@stintik`, поэтому локальный обработчик капчи продолжит работать. Сборка `.xpi` не требует подписи Mozilla.
 
 Для Chrome распакуйте `google-unlocked-<версия>-chrome.zip` и загрузите папку как распакованное расширение.
+
+### Firefox для Android
+
+Проще всего поставить расширение из каталога: откройте [страницу дополнения](https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/) в Firefox на телефоне и нажмите **«Добавить в Firefox»**. Нужен Firefox 142 или новее.
+
+Установка из файла тоже возможна, но файл должен быть подписан Mozilla (см. 2.2):
+
+1. Скачайте подписанный `.xpi` на телефон.
+2. В Firefox откройте **Настройки → О Firefox** и пять раз подряд нажмите на логотип.
+3. Снова откройте **Настройки → Установить расширение из файла** и выберите `.xpi`.
+4. Подтвердите установку.
+
+Локальный обработчик капчи на Android не работает: Native Messaging там нет, капчу нужно проходить вручную.
 
 ### Chrome / Edge
 
@@ -152,6 +171,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\native\install.ps1 -Py
 4. После успешного прохождения расширение вернётся к выдаче и продолжит загрузку. При ошибке капчу можно решить вручную.
 
 Если в выдаче нет ссылок на жалобы Lumen, дополнение ничего не добавляет. Без исследовательского токена обычно доступны домены и количество URL, а не полные адреса удалённых страниц.
+
+Служебная вкладка Lumen закрывается сама через 20 секунд после последнего запроса и не восстанавливается при следующем запуске браузера.
 
 ## Язык интерфейса
 
@@ -276,11 +297,11 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\native\install.ps1 -Py
 | В Google нет блока | В выдаче должны быть ссылки на жалобы Lumen. Обновите страницу после загрузки расширения. |
 | Капча не решается | Проверьте галочку автоматического решения и последний статус в настройках. При необходимости решите вручную. |
 | Сообщение о лимите Lumen | Дождитесь указанного времени; повторное обновление не снимает лимит. |
-| Firefox потерял расширение после перезапуска | Временное дополнение пропадает всегда. Поставьте подписанный `.xpi` со страницы Releases. |
+| Firefox потерял расширение после перезапуска | Временное дополнение пропадает всегда. Поставьте сборку с [addons.mozilla.org](https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/). |
 
 Для ошибок Firefox откройте `about:debugging` → Google Unlocked → **«Исследовать»** → **«Консоль»**. В Chrome / Edge откройте страницу расширений и консоль service worker Google Unlocked.
 
-ID штатной сборки Chrome / Edge: `mifgnjonedpicacfieeabbfpffednjif`. Если ваш ID отличается, передайте его установщику параметром `-ExtensionId ВАШ_ID`. Firefox использует `google-unlocked@magerko`.
+ID штатной сборки Chrome / Edge: `mifgnjonedpicacfieeabbfpffednjif`. Если ваш ID отличается, передайте его установщику параметром `-ExtensionId ВАШ_ID`. Firefox использует `google-unlocked@stintik`.
 
 ## Обновление и проверки
 
