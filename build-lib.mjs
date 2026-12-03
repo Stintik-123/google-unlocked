@@ -6,6 +6,22 @@ const CORE_MARKER = '/* __TRUSTED_BASE__ */ { sources: {}, trusted: [], disputed
 // Git checks text out with CRLF on Windows; I ship LF everywhere so the archives match.
 export const toLf = (text) => text.replace(/\r\n/g, '\n');
 
+export const SELF_UPDATE_URL = 'https://github.com/Stintik-123/google-unlocked/releases/latest/download/updates.json';
+
+export const UPDATE_LINK_BASE = 'https://github.com/Stintik-123/google-unlocked/releases/latest/download';
+
+export function withUpdateUrl(manifest, url) {
+  const out = JSON.parse(JSON.stringify(manifest));
+  out.browser_specific_settings = out.browser_specific_settings || {};
+  out.browser_specific_settings.gecko = out.browser_specific_settings.gecko || {};
+  out.browser_specific_settings.gecko.update_url = url;
+  return out;
+}
+
+export function updateManifest(id, version, link) {
+  return { addons: { [id]: { updates: [{ version, update_link: link }] } } };
+}
+
 export function inlineBase(coreSrc, base) {
   if (coreSrc.split(CORE_MARKER).length !== 2) throw new Error('expected exactly one trusted-sites marker in src/core.js');
   // A replacement function keeps "$&" and friends in the data literal.

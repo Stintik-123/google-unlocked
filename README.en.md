@@ -77,10 +77,12 @@ The signed build for Firefox and Firefox for Android is published in the Mozilla
 
 Other packages can be downloaded without building from the [Releases](https://github.com/Stintik-123/google-unlocked/releases) page:
 
-- `google-unlocked-<version>.xpi` — unsigned build for Firefox Nightly and Developer Edition;
+- `google-unlocked-<version>.xpi` — unsigned build for Firefox Nightly and Developer Edition, with self-updates;
 - `google-unlocked-<version>-chrome.zip` — Chrome / Edge, unpacked and loaded unpacked;
 - `google-unlocked.user.js` — userscript for Tampermonkey and Violentmonkey;
 - `SHA256SUMS.txt` — SHA-256 checksums of all files for integrity verification.
+
+The `.xpi` from Releases updates itself: its manifest points `update_url` at the `updates.json` from the latest release, so a new version arrives without downloading it by hand. The build for the Mozilla catalog (`dist/firefox`) is packed without `update_url`: AMO handles updates there.
 
 The archives are built automatically: when a `v*` tag is pushed, the [`.github/workflows/release.yml`](.github/workflows/release.yml) workflow runs the tests, packs the `.xpi` and `.zip` straight from the tag's code and publishes them to Releases together with the checksums. The archive is therefore guaranteed to contain exactly what is in the repository at that tag — you can verify it by running the same `npm run build:artifacts` command on the same commit and comparing the sums in `SHA256SUMS.txt`. The build is reproducible: file times and line endings do not affect the archives. Matching sums need the same Node.js major version as the workflow (22), because the compression depends on it. The workflow refuses to release when the tag differs from the manifest version.
 
@@ -89,11 +91,11 @@ The archives are built automatically: when a `v*` tag is pushed, the [`.github/w
 An unsigned `.xpi` only installs in Nightly / Developer Edition with signature checks disabled. To make the extension work in regular stable Firefox without turning off protection, you can sign the file for free on Mozilla Add-ons in the Self-distributed mode — the add-on is not published in the public catalog.
 
 1. Register on [addons.mozilla.org](https://addons.mozilla.org/) and get API keys: [AMO API Keys](https://addons.mozilla.org/developers/addon/api/key/).
-2. Build the `.xpi`: `npm ci && npm run build:artifacts`.
+2. Build the `.xpi`: `npm ci && npm run build:artifacts`. For self-updates sign `dist/firefox-selfdist`, for the Mozilla catalog use `dist/firefox`.
 3. Sign it:
 
    ```powershell
-   npx web-ext sign --source-dir dist/firefox --channel unlisted --api-key YOUR_ISSUER --api-secret YOUR_SECRET --artifacts-dir dist/signed
+   npx web-ext sign --source-dir dist/firefox-selfdist --channel unlisted --api-key YOUR_ISSUER --api-secret YOUR_SECRET --artifacts-dir dist/signed
    ```
 
 4. The signed file appears in `dist/signed/` and installs into regular Firefox via `about:addons` without changing any settings.

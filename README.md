@@ -77,10 +77,12 @@ npm run build
 
 Остальные пакеты можно скачать без сборки на странице [Releases](https://github.com/Stintik-123/google-unlocked/releases):
 
-- `google-unlocked-<версия>.xpi` — неподписанная сборка для Firefox Nightly и Developer Edition;
+- `google-unlocked-<версия>.xpi` — неподписанная сборка для Firefox Nightly и Developer Edition, с автообновлением;
 - `google-unlocked-<версия>-chrome.zip` — Chrome / Edge, распаковывается и загружается распакованным;
 - `google-unlocked.user.js` — userscript для Tampermonkey и Violentmonkey;
 - `SHA256SUMS.txt` — суммы SHA-256 всех файлов для проверки целостности.
+
+Сборка `.xpi` из Releases обновляется сама: в манифесте указан `update_url` на `updates.json` из последнего релиза, поэтому новая версия подтягивается без ручного скачивания. Сборка для каталога Mozilla (`dist/firefox`) собирается без `update_url`: обновлениями там занимается AMO.
 
 Архивы собираются автоматически: при пуше тега `v*` workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) прогоняет тесты, собирает `.xpi` и `.zip` прямо из кода тега и публикует их в Releases вместе с суммами. Так внутри архива гарантированно ровно то, что лежит в репозитории на этом теге, — это можно проверить, собрав пакеты той же командой `npm run build:artifacts` из того же коммита и сравнив суммы в `SHA256SUMS.txt`. Сборка воспроизводима: время файлов и окончания строк на архив не влияют. Для совпадения сумм нужна та же основная версия Node.js, что в workflow (22): от неё зависит сжатие. Workflow отказывается выпускать релиз, если тег не совпадает с версией в манифесте.
 
@@ -89,11 +91,11 @@ npm run build
 Неподписанный `.xpi` ставится только в Nightly / Developer Edition с отключённой проверкой подписей. Чтобы расширение работало в обычном стабильном Firefox без отключения защиты, файл можно бесплатно подписать в Mozilla Add-ons в режиме Self-distributed — дополнение при этом не публикуется в общем каталоге.
 
 1. Зарегистрируйтесь на [addons.mozilla.org](https://addons.mozilla.org/) и получите API-ключи: [AMO API Keys](https://addons.mozilla.org/developers/addon/api/key/).
-2. Соберите `.xpi`: `npm ci && npm run build:artifacts`.
+2. Соберите `.xpi`: `npm ci && npm run build:artifacts`. Для автообновления подписывайте `dist/firefox-selfdist`, для каталога Mozilla — `dist/firefox`.
 3. Подпишите его:
 
    ```powershell
-   npx web-ext sign --source-dir dist/firefox --channel unlisted --api-key ВАШ_ISSUER --api-secret ВАШ_SECRET --artifacts-dir dist/signed
+   npx web-ext sign --source-dir dist/firefox-selfdist --channel unlisted --api-key ВАШ_ISSUER --api-secret ВАШ_SECRET --artifacts-dir dist/signed
    ```
 
 4. Готовый подписанный файл появится в `dist/signed/` и ставится в обычный Firefox через `about:addons` без изменения настроек.

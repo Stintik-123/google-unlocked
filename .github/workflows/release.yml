@@ -41,7 +41,7 @@ jobs:
       - name: Generate SHA-256 checksums
         run: |
           cd dist
-          sha256sum google-unlocked-*.xpi google-unlocked-*-chrome.zip google-unlocked.user.js > SHA256SUMS.txt
+          sha256sum google-unlocked-*.xpi google-unlocked-*-chrome.zip google-unlocked.user.js updates.json > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -52,6 +52,7 @@ jobs:
             dist/google-unlocked-*.xpi
             dist/google-unlocked-*-chrome.zip
             dist/google-unlocked.user.js
+            dist/updates.json
             dist/SHA256SUMS.txt
 
   publish:
@@ -78,6 +79,7 @@ jobs:
             dist/google-unlocked-*.xpi \
             dist/google-unlocked-*-chrome.zip \
             dist/google-unlocked.user.js \
+            dist/updates.json \
             dist/SHA256SUMS.txt \
             --title "Google Unlocked ${GITHUB_REF_NAME}" \
             --generate-notes \

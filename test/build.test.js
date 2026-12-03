@@ -66,6 +66,20 @@ test('manifest: Firefox ESR 128 and Android 142 are supported', () => {
   assert.strictEqual(bss.gecko_android.strict_min_version, '142.0');
 });
 
+test('self-distributed build carries an update manifest, the AMO build does not', async () => {
+  const { withUpdateUrl, updateManifest, SELF_UPDATE_URL, UPDATE_LINK_BASE } = await lib;
+  const manifest = JSON.parse(read('extension/manifest.template.json'));
+  assert.strictEqual(manifest.browser_specific_settings.gecko.update_url, undefined);
+  const self = withUpdateUrl(manifest, SELF_UPDATE_URL);
+  assert.strictEqual(self.browser_specific_settings.gecko.update_url, SELF_UPDATE_URL);
+  assert.strictEqual(manifest.browser_specific_settings.gecko.update_url, undefined);
+  assert.match(SELF_UPDATE_URL, /^https:\/\//);
+  const { version } = JSON.parse(read('package.json'));
+  const id = manifest.browser_specific_settings.gecko.id;
+  const link = `${UPDATE_LINK_BASE}/google-unlocked-${version}.xpi`;
+  assert.deepStrictEqual(updateManifest(id, version, link), { addons: { [id]: { updates: [{ version, update_link: link }] } } });
+});
+
 test('release workflow: actions are pinned, only publish may write', () => {
   const yml = read('.github/workflows/release.yml');
   for (const [, ref] of yml.matchAll(/uses:\s*\S+@(\S+)/g)) assert.match(ref, /^[0-9a-f]{40}$/);
@@ -73,6 +87,7 @@ test('release workflow: actions are pinned, only publish may write', () => {
   assert.ok(yml.indexOf('contents: write') > yml.indexOf('  publish:'));
   assert.match(yml, /persist-credentials: false/);
   assert.match(yml, /npm ci --ignore-scripts/);
+  assert.ok((yml.match(/updates\.json/g) || []).length >= 3);
 });
 
 const CATEGORIES = ['all_purpose', 'anime', 'books', 'emulators', 'games', 'mobile', 'movies_and_tv', 'music', 'software', 'tools'];
