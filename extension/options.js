@@ -29,6 +29,10 @@
       rejected: 'Не сохранено, нужен домен вида example.com:',
       rejectedStored: 'Не учитываются, нужен домен вида example.com:',
       hide: 'Скрывать спорные сайты и малварь в результатах',
+      exportLists: 'Экспорт списков',
+      importLists: 'Импорт списков',
+      imported: 'Списки импортированы',
+      importFailed: 'Не удалось импортировать: нужен JSON с полем lists',
     },
     uk: {
       lang: 'Мова інтерфейсу',
@@ -54,6 +58,10 @@
       rejected: 'Не збережено, потрібен домен на зразок example.com:',
       rejectedStored: 'Не враховуються, потрібен домен на зразок example.com:',
       hide: 'Приховувати спірні сайти та малвар у результатах',
+      exportLists: 'Експорт списків',
+      importLists: 'Імпорт списків',
+      imported: 'Списки імпортовано',
+      importFailed: 'Не вдалося імпортувати: потрібен JSON з полем lists',
     },
     en: {
       lang: 'Interface language',
@@ -79,6 +87,10 @@
       rejected: 'Not saved, a domain like example.com is expected:',
       rejectedStored: 'Ignored, a domain like example.com is expected:',
       hide: 'Hide disputed sites and malware in the results',
+      exportLists: 'Export lists',
+      importLists: 'Import lists',
+      imported: 'Lists imported',
+      importFailed: 'Import failed: expected JSON with a lists field',
     },
   };
 
@@ -116,6 +128,8 @@
     $('malware-label').textContent = t.malware;
     $('save-trust').textContent = t.saveTrust;
     $('hide-unsafe-label').textContent = t.hide;
+    $('export-lists').textContent = t.exportLists;
+    $('import-lists').textContent = t.importLists;
     // The extension ID follows the note in a code block.
     if (!$('extension-id')) {
       const code = document.createElement('code');
@@ -193,5 +207,46 @@
 
   $('hide-unsafe').addEventListener('change', () => {
     api.storage.local.set({ hideUnsafe: $('hide-unsafe').checked });
+  });
+
+  const download = (name, text) => {
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  $('export-lists').addEventListener('click', async () => {
+    const o = await api.storage.local.get(Object.values(TRUST_FIELDS));
+    const payload = { source: 'google-unlocked', exported: new Date().toISOString(), lists: {} };
+    for (const [id, key] of Object.entries(TRUST_FIELDS)) payload.lists[key] = Array.isArray(o[key]) ? o[key] : [];
+    download('google-unlocked-lists.json', JSON.stringify(payload, null, 2));
+  });
+
+  $('import-lists').addEventListener('click', () => $('import-file').click());
+
+  $('import-file').addEventListener('change', async () => {
+    const file = $('import-file').files && $('import-file').files[0];
+    $('import-file').value = '';
+    if (!file) return;
+    const t = I18N[lang];
+    try {
+      const data = JSON.parse(await file.text());
+      const lists = data && data.lists ? data.lists : data;
+      const parsedLists = {};
+      const stored = {};
+      for (const [id, key] of Object.entries(TRUST_FIELDS)) {
+        parsedLists[id] = parseDomainList(Array.isArray(lists[key]) ? lists[key] : []);
+        stored[key] = parsedLists[id].domains;
+      }
+      await api.storage.local.set(stored);
+      showTrustLists(parsedLists, t.imported);
+    } catch (e) {
+      $('trust-status').textContent = t.importFailed;
+    }
   });
 })();
