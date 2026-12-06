@@ -33,7 +33,8 @@ jobs:
 
       - name: Check artifacts
         run: |
-          unzip -t dist/google-unlocked-*.xpi dist/google-unlocked-*-chrome.zip
+          unzip -t dist/google-unlocked-*.xpi
+          unzip -t dist/google-unlocked-*-chrome.zip
           version="$(node -p "require('./package.json').version")"
           unzip -p dist/google-unlocked-*.xpi manifest.json | grep -qF "\"version\": \"$version\","
           unzip -l dist/google-unlocked-*.xpi | grep -q " core.js$"
