@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Unlocked — домены, скрытые из Google по DMCA</title>
+<meta name="description" content="Расширение для Firefox, Chrome, Edge и других браузеров: показывает сайты, удалённые из выдачи Google по жалобам DMCA, с рейтингом безопасности.">
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.6 system-ui, sans-serif; margin: 0; background: #0d1117; color: #e6edf3; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 20px 64px; }
+  header { text-align: center; padding: 48px 0 8px; }
+  h1 { font-size: 40px; margin: 0 0 8px; letter-spacing: -1px; }
+  .tagline { opacity: .75; font-size: 18px; margin: 0 0 24px; }
+  .cta { display: inline-block; background: #e6edf3; color: #0d1117; font-weight: 600; text-decoration: none; border-radius: 8px; padding: 10px 22px; margin: 4px 6px 0; }
+  .cta.ghost { background: transparent; color: inherit; border: 1px solid #30363d; }
+  h2 { font-size: 22px; margin-top: 40px; }
+  .cards { display: grid; gap: 12px; }
+  .card { border: 1px solid #30363d; border-radius: 10px; padding: 14px 18px; }
+  .card b { display: block; margin-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #21262d; vertical-align: top; }
+  th { opacity: .65; font-weight: 600; }
+  code { background: #161b22; border: 1px solid #30363d; border-radius: 4px; padding: 1px 6px; font-size: 13px; }
+  .muted { opacity: .65; font-size: 14px; }
+  a { color: #58a6ff; }
+  footer { margin-top: 56px; opacity: .55; font-size: 13px; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Google Unlocked</h1>
+  <p class="tagline">Показывает сайты, которые Google спрятал из выдачи по жалобам DMCA</p>
+  <a class="cta" href="https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/">Добавить в Firefox</a>
+  <a class="cta ghost" href="https://github.com/Stintik-123/google-unlocked/releases">Releases для других браузеров</a>
+</header>
+
+<h2>Как это работает</h2>
+<p>Google скрывает часть результатов по жалобам DMCA, а в выдаче оставляет ссылки на жалобы в базе Lumen. Расширение читает их, собирает удалённые домены и показывает блок прямо под выдачей: у каждого домена — количество ссылок, «искать на сайте», ссылка на VirusTotal и рейтинг безопасности из списков сообщества (r/Piracy, FMHY).</p>
+
+<div class="cards">
+  <div class="card"><b>Без лишних вкладок</b>Жалобы загружаются фоновым запросом: токен исследователя, общий снапшот сообщества, потом Lumen. Вкладка Lumen открывается только по вашей кнопке.</div>
+  <div class="card"><b>Рейтинг сайтов</b>Зелёный — домен в списках сообщества, серый — непроверенный, жёлтый — спорный, красный — малварь. У каждого вердикта виден источник и дата.</div>
+  <div class="card"><b>Если данные не нашлись</b>Жалобы удалены из Lumen или выдача пуста — расширение предложит искать запрос в Bing, DuckDuckGo и Yandex.</div>
+  <div class="card"><b>Общий снапшот</b>Загруженные жалобы можно поделиться с сообществом: популярные запросы потом отвечают из кэша, без лимитов и капчи.</div>
+</div>
+
+<h2>Установка</h2>
+<table>
+  <tr><th>Браузер</th><th>Как поставить</th></tr>
+  <tr><td>Firefox 128+ и Firefox для Android 142+</td><td><a href="https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/">Страница дополнения на addons.mozilla.org</a>, кнопка «Добавить в Firefox».</td></tr>
+  <tr><td>Chrome, Edge, Brave, Opera, Vivaldi, Яндекс Браузер</td><td>Скачайте <code>google-unlocked-&lt;версия&gt;-chrome.zip</code> со страницы <a href="https://github.com/Stintik-123/google-unlocked/releases">Releases</a>, распакуйте и загрузите распакованное расширение через страницу <code>chrome://extensions</code> в режиме разработчика.</td></tr>
+  <tr><td>Любой браузер с Tampermonkey или Violentmonkey</td><td>Установите <code>google-unlocked.user.js</code> из <a href="https://github.com/Stintik-123/google-unlocked/releases">Releases</a>.</td></tr>
+</table>
+
+<h2>Приватность</h2>
+<p class="muted">Расширение не собирает статистику и ничего не отправляет на сторонние серверы: запросы идут только к Lumen и к снапшоту этого репозитория. Домен уходит на VirusTotal, только если вы сами нажали на ссылку. Токен Lumen хранится локально.</p>
+
+<footer>MIT · <a href="https://github.com/Stintik-123/google-unlocked">GitHub</a> · новости — <a href="https://t.me/magerdev1">Telegram</a></footer>
+</main>
+</body>
+</html>

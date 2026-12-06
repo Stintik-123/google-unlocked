@@ -1,0 +1,46 @@
+name: Update trust base
+
+on:
+  schedule:
+    - cron: '47 5 3 * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: true
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Fetch community sources
+        run: node scripts/fetch-trust-sources.mjs data
+        continue-on-error: true
+
+      - name: Rebuild trusted-sites.json
+        run: node scripts/update-trust-base.mjs data src/trusted-sites.json
+
+      - name: Test
+        run: |
+          npm ci --ignore-scripts
+          npm test
+
+      - name: Commit
+        run: |
+          if git diff --quiet -- src/trusted-sites.json; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "Stintik-123"
+          git config user.email "stintikvpn@proton.me"
+          git add src/trusted-sites.json
+          git commit -m "chore: refresh community trust base"
+          git push

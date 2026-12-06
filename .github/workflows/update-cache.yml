@@ -1,0 +1,44 @@
+name: Update notice cache
+
+on:
+  issues:
+    types: [labeled]
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  aggregate:
+    if: github.event_name != 'issues' || github.event.label.name == 'cache-share'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: true
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Aggregate shared complaints
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/aggregate-cache.mjs
+
+      - name: Commit snapshot
+        run: |
+          if git diff --quiet -- data/notice-cache.json; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "Stintik-123"
+          git config user.email "stintikvpn@proton.me"
+          git add data/notice-cache.json
+          git commit -m "chore: update shared notice cache"
+          git push

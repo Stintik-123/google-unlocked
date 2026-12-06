@@ -26,7 +26,7 @@ The official build for Firefox and Firefox for Android is in the Mozilla catalog
 | --- | --- | --- |
 | Firefox 128+ | [addons.mozilla.org](https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/) | Open the page and click **"Add to Firefox"**. The build is signed by Mozilla, no `about:config` changes needed. |
 | Firefox for Android 142+ | [addons.mozilla.org](https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/) | Open the page in Firefox on your phone and click **"Add to Firefox"**. Automatic captcha solving is not available on Android, captchas have to be solved by hand. |
-| Chrome, Edge | `google-unlocked-<version>-chrome.zip` | Unpack the archive into a permanent folder. Open `chrome://extensions` (`edge://extensions` in Edge), turn on **Developer mode**, click **Load unpacked** and select the folder. There is no `.crx` because Chrome on Windows does not install a `.crx` that does not come from the store. |
+| Chrome, Edge, Brave, Opera, Vivaldi, Yandex Browser | `google-unlocked-<version>-chrome.zip` | Unpack the archive into a permanent folder. Open the extensions page (`chrome://extensions`, `edge://extensions`, `brave://extensions`, `opera://extensions`, `vivaldi://extensions`, in Yandex Browser — `browser://tune` or `chrome://extensions`), turn on **Developer mode**, click **Load unpacked** and select the folder. There is no `.crx` because Chromium browsers on Windows do not install a `.crx` that does not come from the store. |
 | Firefox Nightly, Developer Edition | `google-unlocked-<version>.xpi` | Unsigned build for those who want to check it themselves: `xpinstall.signatures.required` = `false` in `about:config`. The build from addons.mozilla.org is usually easier. |
 | Tampermonkey, Violentmonkey | `google-unlocked.user.js` | Open the file in the manager and confirm the install. This is a reduced version without automatic captcha solving. |
 
@@ -169,8 +169,8 @@ Do not move the project folder after installing the handler. If you did, run the
 
 1. Run a search in Google. The results need a notice about removed results and links to Lumen.
 2. The extension loads the complaints and shows a block with the domains, the number of URLs and "search this site" and "VirusTotal" links.
-3. If Lumen asks for a check, its tab opens. Wait for the captcha to be solved: one attempt takes up to 110 seconds.
-4. After a successful check the extension returns to the results and continues loading. If the captcha fails, you can solve it by hand.
+3. If Lumen still asks for a human check, no tab opens on its own — the block shows an "Open Lumen" button. Click it, pass the check once, and the extension continues loading by itself.
+4. If some complaints were removed from Lumen or nothing was found, the block shows "search this query" links for Bing, DuckDuckGo and Yandex.
 
 If the results contain no links to Lumen complaints, the extension adds nothing. Without a researcher token you usually get the domains and the number of URLs, but not the full addresses of the removed pages.
 
@@ -245,19 +245,27 @@ You can paste a domain or a whole address: the scheme, `www.`, port and path are
 
 ### Updating the list
 
-The list is built by `scripts/update-trust-base.mjs` from exported community sources instead of being edited by hand:
+The list is built by `scripts/update-trust-base.mjs` from exported community sources instead of being edited by hand. Once a month the `update-trust-base.yml` workflow fetches fresh sources itself (`scripts/fetch-trust-sources.mjs` — the r/Piracy wiki and the FMHY snapshot from the MegaThread repository), rebuilds the list, runs the tests and commits when something changed.
+
+Manually:
 
 1. Export the live wiki into TSV files — one file per category (`wiki-all_purpose.tsv`, `wiki-anime.tsv` and so on) and `wiki-unsafe-sites-rows.tsv` with the rows of the unsafe sites table. The row format is: `category`, `domain`, `name`, `GOAT`, separated by tabs.
-2. Put the FMHY snapshot next to them: `fmhy-links.json` (an object with `source` and `items`, each item has a `url`).
+2. Put the FMHY snapshot next to them: `fmhy-links.json` (an object with `source` and `items`, each item has a `url`). Easiest: run `node scripts/fetch-trust-sources.mjs data` — it makes all the exports itself.
 3. Run `node scripts/update-trust-base.mjs <folder with the exports>`. If the file of any category is missing, the script fails and leaves the list untouched.
 
-The script rebuilds `src/trusted-sites.json`. The dates of the last edits of the wiki pages and the date of the FMHY snapshot are set in the script itself — they have to be updated when the sources change.
+The script rebuilds `src/trusted-sites.json`. The dates of the last edits are taken from `data/revisions.json` (written by `fetch-trust-sources.mjs`), or from the values set in the script itself when that file is missing.
 
 ## Lumen token — optional
 
 The token is not needed for the extension to work: it only unlocks fuller data.
 
-A [Lumen researcher token](https://lumendatabase.org/pages/researchers#key) can be pasted into the settings. In this mode the extension queries the API directly and can show the full URLs. If the token is rejected, the normal loading through the tab is used.
+A [Lumen researcher token](https://lumendatabase.org/pages/researchers#key) can be pasted into the settings. In this mode the extension queries the API directly and can show the full URLs. If the token is rejected, direct loading without a token is used.
+
+## Shared complaints snapshot
+
+Popular searches are the same for everyone, so loaded complaints can be shared. The results block has a **"Share complaints with the community"** button: it copies the JSON and opens a new issue form — paste the JSON and submit (the `cache-share` label is added by the aggregator script or by hand). CI folds accepted data into `data/notice-cache.json`, and the extension starts answering from the snapshot without spending the Lumen budget and without showing the captcha.
+
+Format: `{"notices": {"<notice id>": {"works": [{"description": "...", "infringing_urls": ["https://..."], "domains": [{"domain": "example.com", "count": 3}]}]}}}`. Your own lists can be moved between devices with the "Export lists" and "Import lists" buttons in the settings.
 
 The token is stored locally in the browser settings and is only sent to Lumen. Do not put it into the project files.
 
@@ -271,6 +279,7 @@ The extension only talks to Google search results and the Lumen database, collec
 | `scripting` | Targeted `executeScript` on Lumen pages to read the page title and complaint links. |
 | `nativeMessaging` | Communication with the local Python captcha handler from section 3. The models and recognition run on your machine, nothing goes to the network. |
 | `https://lumendatabase.org/*` | Requests to the Lumen database: searching notices and fetching links. |
+| `https://raw.githubusercontent.com/Stintik-123/google-unlocked/main/data/*` | Reading the shared complaints snapshot (see "Shared complaints snapshot"). |
 | `https://www.google.com/recaptcha/*`, `https://www.recaptcha.net/recaptcha/*` | Captcha pages only, for automatic solving. |
 | `content_scripts` | Registered only on `*://www.google.<domain>/search*` (the domain list lives in `src/google-domains.json`). The extension's code never runs on any other site. |
 
@@ -286,7 +295,7 @@ All DOM output is built with `createElement` / `textContent` / `setAttribute`, w
 
 - The extension limits the normal loading to 9 requests per minute and 28 per hour. When the limit is exhausted it shows the resume time and waits. The Lumen server may apply its own limits.
 - Only reCAPTCHA v2 with 3×3 grids, loaded as tiles, and 4×4 challenge images supported by the model are supported. Other captcha types are not supported, and the recognition may be wrong.
-- Automatic solving only works on the Lumen check page. Anubis is solved by the browser itself.
+- Automatic solving only works on the Lumen check page if you opened it yourself. Anubis is solved by the browser itself.
 - Captcha images are passed to the local process through Native Messaging. This implementation does not send the images to a third-party recognition service.
 - On Android (Firefox 142+) the local handler is unavailable: Native Messaging is not supported, automatic captcha solving is disabled, captchas are solved manually.
 

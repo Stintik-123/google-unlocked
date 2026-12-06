@@ -37,8 +37,14 @@ const REVISIONS = {
 };
 
 // Снимок FMHY в репозитории MegaThread; дата — коммит, который его собрал.
-const FMHY_DATE = '2026-11-10';
+let FMHY_DATE = '2026-11-10';
 const SEED_DATE = '2026-11-29';
+
+try {
+  const rev = JSON.parse(readFileSync(join(dataDir, 'revisions.json'), 'utf8'));
+  for (const key of Object.keys(REVISIONS)) if (rev[key]) REVISIONS[key] = rev[key];
+  if (rev.fmhy) FMHY_DATE = rev.fmhy;
+} catch (e) {}
 
 const CATEGORY_TITLE = {
   all_purpose: 'All Purpose',
