@@ -35,7 +35,7 @@ jobs:
         run: |
           unzip -t dist/google-unlocked-*.xpi dist/google-unlocked-*-chrome.zip
           version="$(node -p "require('./package.json').version")"
-          unzip -p dist/google-unlocked-*.xpi manifest.json | grep -qx "\"version\": \"$version\","
+          unzip -p dist/google-unlocked-*.xpi manifest.json | grep -qF "\"version\": \"$version\","
           unzip -l dist/google-unlocked-*.xpi | grep -q " core.js$"
           unzip -l dist/google-unlocked-*.xpi | grep -q " manifest.json$"
           unzip -l dist/google-unlocked-*-chrome.zip | grep -q " manifest.json$"
