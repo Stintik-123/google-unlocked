@@ -44,6 +44,11 @@
       hidden: (n) => `скрыто: ${n}`,
       feedback: 'Не согласны с тем, что сайт небезопасный, или хотите помочь? ',
       feedbackLink: 'Создайте issue на GitHub',
+      searchOther: 'Жалобы удалены или не загрузились — искать этот запрос:',
+      searchOtherEmpty: 'Искать этот запрос в других поисковиках:',
+      share: 'Поделиться жалобами с сообществом',
+      shareCopied: 'JSON скопирован — вставьте его в открывшуюся форму issue',
+      shareFailed: 'Не удалось скопировать, попробуйте ещё раз',
     },
     uk: {
       title: 'Сайти, видалені з видачі за скаргами DMCA',
@@ -76,6 +81,11 @@
       hidden: (n) => `приховано: ${n}`,
       feedback: 'Не згодні з тим, що сайт небезпечний, або хочете допомогти? ',
       feedbackLink: 'Створіть issue на GitHub',
+      searchOther: 'Скарги видалено або не завантажилися — шукати цей запит:',
+      searchOtherEmpty: 'Шукати цей запит в інших пошуковиках:',
+      share: 'Поділитися скаргами зі спільнотою',
+      shareCopied: 'JSON скопійовано — вставте його у форму issue, що відкрилась',
+      shareFailed: 'Не вдалося скопіювати, спробуйте ще раз',
     },
     en: {
       title: 'Sites removed from results by DMCA complaints',
@@ -108,6 +118,11 @@
       hidden: (n) => `hidden: ${n}`,
       feedback: 'Disagree with a site being rated unsafe, or want to help? ',
       feedbackLink: 'Open an issue on GitHub',
+      searchOther: 'Complaints removed or failed to load — search this query:',
+      searchOtherEmpty: 'Search this query in other search engines:',
+      share: 'Share complaints with the community',
+      shareCopied: 'JSON copied — paste it into the opened issue form',
+      shareFailed: 'Could not copy, please try again',
     },
   };
 
@@ -170,6 +185,96 @@
       works.push({ description: String(w.description || '').replace(/\s+/g, ' ').trim(), domains: [...byHost.values()] });
     }
     return { works };
+  }
+
+  const ENGINE_SEARCH = {
+    bing: (q) => 'https://www.bing.com/search?q=' + encodeURIComponent(q),
+    duckduckgo: (q) => 'https://duckduckgo.com/?q=' + encodeURIComponent(q),
+    yandex: (q) => 'https://yandex.ru/search/?text=' + encodeURIComponent(q),
+  };
+  const ENGINE_LABELS = { bing: 'Bing', duckduckgo: 'DuckDuckGo', yandex: 'Yandex' };
+
+  function buildEngineSearchUrl(engine, query) {
+    const make = ENGINE_SEARCH[engine];
+    const q = String(query || '').trim();
+    if (!make || !q) return null;
+    return make(q);
+  }
+
+  const SHARE_NOTICE_LIMIT = 20;
+  const SHARE_WORK_LIMIT = 20;
+
+  function buildSharePayload(entries) {
+    const notices = {};
+    let n = 0;
+    for (const [id, parsed] of entries) {
+      if (n >= SHARE_NOTICE_LIMIT) break;
+      if (!parsed || parsed.unavailable || !Array.isArray(parsed.works) || !parsed.works.length) continue;
+      const works = [];
+      for (const w of parsed.works.slice(0, SHARE_WORK_LIMIT)) {
+        const withUrls = [];
+        const countOnly = [];
+        for (const d of w.domains || []) {
+          if (d.urls && d.urls.length) withUrls.push(d);
+          else countOnly.push({ domain: d.domain, count: d.count });
+        }
+        if (!withUrls.length && !countOnly.length) continue;
+        works.push({
+          description: String(w.description || '').replace(/\s+/g, ' ').trim().slice(0, 300),
+          infringing_urls: withUrls.flatMap((d) => d.urls.slice(0, MAX_URLS_PER_DOMAIN)),
+          domains: countOnly,
+        });
+      }
+      if (works.length) {
+        notices[String(id)] = { works };
+        n++;
+      }
+    }
+    return { source: 'google-unlocked', notices };
+  }
+
+  function parseSnapshotJson(json) {
+    const root = json && typeof json === 'object' ? json : null;
+    const notices = root && typeof root.notices === 'object' && root.notices ? root.notices : {};
+    const out = {};
+    for (const [id, entry] of Object.entries(notices)) {
+      if (!/^\d+$/.test(id) || !entry || !Array.isArray(entry.works)) continue;
+      const works = [];
+      for (const w of entry.works.slice(0, SHARE_WORK_LIMIT)) {
+        const byHost = new Map();
+        for (const item of w.infringing_urls || []) {
+          const raw = typeof item === 'string' ? item : item && item.url;
+          let u;
+          try {
+            u = new URL(String(raw).trim());
+          } catch (e) {
+            continue;
+          }
+          if (u.protocol !== 'http:' && u.protocol !== 'https:') continue;
+          u.hash = '';
+          const domain = u.hostname.toLowerCase();
+          if (!isValidDomain(domain)) continue;
+          let e = byHost.get(domain);
+          if (!e) {
+            e = { domain, count: 0, urls: [] };
+            byHost.set(domain, e);
+          }
+          e.count++;
+          if (e.urls.length < MAX_URLS_PER_DOMAIN && !e.urls.includes(u.href)) e.urls.push(u.href);
+        }
+        for (const d of w.domains || []) {
+          const domain = String((d && d.domain) || '').toLowerCase();
+          if (!isValidDomain(domain) || byHost.has(domain)) continue;
+          const count = parseInt(d.count, 10);
+          byHost.set(domain, { domain, count: Number.isFinite(count) ? Math.max(1, count) : 1, urls: [] });
+        }
+        if (byHost.size) {
+          works.push({ description: String(w.description || '').replace(/\s+/g, ' ').trim(), domains: [...byHost.values()] });
+        }
+      }
+      if (works.length) out[id] = { works };
+    }
+    return out;
   }
 
   function strings(lang) {
@@ -532,6 +637,38 @@
     const formatTime = opts.formatTime || ((ms) => new Date(ms).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
     const setTimer = opts.setTimer || ((fn, ms) => setTimeout(fn, ms));
 
+    async function copyText(text) {
+      try {
+        await doc.defaultView.navigator.clipboard.writeText(text);
+        return true;
+      } catch (e) {}
+      try {
+        const ta = doc.createElement('textarea');
+        ta.setAttribute('style', 'position:fixed;opacity:0;');
+        ta.value = text;
+        doc.body.appendChild(ta);
+        ta.select();
+        const ok = doc.execCommand('copy');
+        ta.remove();
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    let shareStatus = '';
+
+    async function shareComplaints() {
+      const payload = buildSharePayload([...results.entries()].filter(([id]) => !unavailable.has(id)));
+      const ok = await copyText(JSON.stringify(payload));
+      shareStatus = ok ? t.shareCopied : t.shareFailed;
+      render();
+      if (ok && doc.defaultView && doc.defaultView.open) {
+        doc.defaultView.open('https://github.com/Stintik-123/google-unlocked/issues/new?title='
+          + encodeURIComponent('Cache share'), '_blank', 'noopener,noreferrer');
+      }
+    }
+
     async function readCache(id) {
       try {
         const rec = await storage.get(CACHE_PREFIX + id);
@@ -704,6 +841,34 @@
         text: t.feedbackLink,
       }));
       block.appendChild(feedback);
+
+      if (status === 'done' && (unavailable.size || failed.size || !rows.length)) {
+        const q = new URL(loc.href).searchParams.get('q') || '';
+        const other = el(doc, 'div', { style: MUTED + 'margin-top:8px;font-size:12px;' });
+        other.appendChild(doc.createTextNode((rows.length ? t.searchOther : t.searchOtherEmpty) + ' '));
+        let first = true;
+        for (const eng of Object.keys(ENGINE_LABELS)) {
+          const href = buildEngineSearchUrl(eng, q);
+          if (!href) continue;
+          if (!first) other.appendChild(doc.createTextNode(' · '));
+          first = false;
+          other.appendChild(el(doc, 'a', {
+            href,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            style: 'color:inherit;text-decoration:underline;',
+            text: ENGINE_LABELS[eng],
+          }));
+        }
+        block.appendChild(other);
+      }
+
+      if (shareStatus) {
+        block.appendChild(el(doc, 'div', { style: MUTED + 'margin-top:4px;font-size:12px;', text: shareStatus }));
+      }
+      if (status === 'done' && rows.some((r) => r.urls.length)) {
+        block.appendChild(button(t.share, shareComplaints));
+      }
     }
 
     async function ensureCached(id) {
@@ -865,7 +1030,7 @@
     };
   }
 
-  const api = { budgetCheck, parseNoticeJson, nextHourStart, LIMITS_ANON, LIMITS_TOKEN, findNoticeIds, detectGate, parseNotice, aggregate, buildSiteSearchUrl, buildVirusTotalUrl, run, strings, trustStatus, trustSource, matchesList, normalizeDomain, parseDomainList, readSettings, TRUSTED_BASE, TRUST_LEVELS, BLOCK_ID };
+  const api = { budgetCheck, parseNoticeJson, parseSnapshotJson, nextHourStart, LIMITS_ANON, LIMITS_TOKEN, findNoticeIds, detectGate, parseNotice, aggregate, buildSiteSearchUrl, buildVirusTotalUrl, buildEngineSearchUrl, ENGINE_LABELS, buildSharePayload, run, strings, trustStatus, trustSource, matchesList, normalizeDomain, parseDomainList, readSettings, TRUSTED_BASE, TRUST_LEVELS, BLOCK_ID };
   globalThis.GoogleUnlocked = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();

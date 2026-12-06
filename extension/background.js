@@ -1,19 +1,16 @@
 const api = globalThis.browser ?? chrome;
-// Chrome loads core.js here; Firefox lists it before background.js in the manifest.
 if (typeof importScripts === "function") importScripts("core.js", "captcha-background.js");
 const GU = globalThis.GoogleUnlocked;
 
 const LUMEN = 'https://lumendatabase.org/';
-const LOAD_TIMEOUT_MS = 20000;
-const IDLE_CLOSE_MS = 20000;
+const SNAPSHOT_URL = 'https://raw.githubusercontent.com/Stintik-123/google-unlocked/main/data/notice-cache.json';
+const SNAPSHOT_TTL_MS = 12 * 3600000;
 const OWNED_KEY = 'ownedLumenTab';
 const STARTUP_CLEANUP_MS = 60000;
 let startupActive = false;
 let startupTimer = null;
 const freshTabs = new Set();
 
-// The service worker can be killed at any time, so state lives in storage.session
-// (with an in-memory fallback if a browser lacks it).
 let memState = {};
 const sess = api.storage && api.storage.session;
 async function loadState() {
@@ -48,93 +45,8 @@ async function tabTitle(tabId) {
   }
 }
 
-// Resolves when the tab reports "complete" or the time runs out.
-function waitComplete(tabId, ms) {
-  return new Promise((resolve) => {
-    let done = false;
-    const finish = () => {
-      if (done) return;
-      done = true;
-      api.tabs.onUpdated.removeListener(onUpdated);
-      clearTimeout(timer);
-      resolve();
-    };
-    const onUpdated = (id, info) => {
-      if (id === tabId && info.status === 'complete') finish();
-    };
-    const timer = setTimeout(finish, ms);
-    api.tabs.onUpdated.addListener(onUpdated);
-    getTab(tabId).then((t) => {
-      if (!t || t.status === 'complete') finish();
-    });
-  });
-}
-
-// Anubis is a proof-of-work page that the browser solves by itself, so I wait for it to navigate away.
-async function settle(tabId) {
-  const deadline = Date.now() + LOAD_TIMEOUT_MS;
-  while (Date.now() < deadline) {
-    await waitComplete(tabId, Math.max(0, deadline - Date.now()));
-    const tab = await getTab(tabId);
-    if (!tab) return 'gone';
-    if (isCaptchaUrl(tab.url)) return 'captcha';
-    if (!isAnubisTitle(await tabTitle(tabId))) return 'ok';
-    await sleep(500);
-  }
-  return 'anubis';
-}
-
-async function getLumenTab(sender) {
-  const state = await loadState();
-  const found = await api.tabs.query({ url: LUMEN + '*' });
-  const tabs = startupActive ? found.filter((t) => freshTabs.has(t.id)) : found;
-  let tab = tabs.find((t) => t.id === state.ownedTabId) || tabs[0];
-  if (state.ownedTabId && !tabs.some((t) => t.id === state.ownedTabId)) delete state.ownedTabId;
-  if (!tab) {
-    // pages/about is outside Lumen's notices/search rate limit.
-    const props = { url: LUMEN + 'pages/about', active: false };
-    if (sender.tab) {
-      props.windowId = sender.tab.windowId;
-      props.index = sender.tab.index + 1;
-    }
-    tab = await api.tabs.create(props);
-    state.ownedTabId = tab.id;
-    freshTabs.add(tab.id);
-    await api.storage.local.set({ [OWNED_KEY]: Date.now() });
-  }
-  await saveState(state);
-  return tab.id;
-}
-
-async function addWaiter(lumenTabId, sender) {
-  const state = await loadState();
-  if (!state.waiting || state.waiting.lumenTabId !== lumenTabId) state.waiting = { lumenTabId, requesters: [] };
-  if (sender.tab) {
-    state.waiting.requesters = state.waiting.requesters.filter((r) => r.tabId !== sender.tab.id);
-    state.waiting.requesters.push({ tabId: sender.tab.id, windowId: sender.tab.windowId });
-  }
-  await saveState(state);
-}
-
-async function pageFetch(tabId, id) {
-  const [r] = await api.scripting.executeScript({
-    target: { tabId },
-    func: async (nid) => {
-      const res = await fetch('/notices/' + nid, { credentials: 'include' });
-      return { status: res.status, url: res.url, html: await res.text() };
-    },
-    args: [id],
-  });
-  if (!r || !r.result) {
-    console.warn('[Google Unlocked] notice', id, 'executeScript returned no result');
-    throw new Error('no result from tab');
-  }
-  return r.result;
-}
-
 const titleOf = (html) => ((/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html) || [])[1] || '');
 
-const MAX_MINUTE_WAIT_MS = 25000;
 const HOUR_MS = 3600000;
 
 async function getBudget(key) {
@@ -146,14 +58,6 @@ function freshStamps(b, now) {
   return b.stamps.filter((t) => t > now - HOUR_MS);
 }
 
-// Checks the budget without spending it.
-async function peekBudget(key, limits) {
-  const b = await getBudget(key);
-  const now = Date.now();
-  return GU.budgetCheck(freshStamps(b, now), now, b.blockedUntil, limits);
-}
-
-// Spends one request. Short minute waits are done here, long ones are handed back to the page.
 async function reserve(key, limits) {
   for (;;) {
     const b = await getBudget(key);
@@ -165,7 +69,7 @@ async function reserve(key, limits) {
       await api.storage.local.set({ [key]: b });
       return v;
     }
-    if (v.limited === 'minute' && v.resumeAt - now <= MAX_MINUTE_WAIT_MS) {
+    if (v.limited === 'minute' && v.resumeAt - now <= 25000) {
       await sleep(v.resumeAt - now);
       continue;
     }
@@ -188,41 +92,42 @@ async function blockUntilNextHour() {
   return { limited: 'hour', resumeAt: b.blockedUntil };
 }
 
-async function toCaptcha(tabId, url) {
-  const tab = await getTab(tabId);
-  // Every captcha pass counts against Lumen's own limit, so I never re-navigate a tab that is already there.
-  if (tab && !isCaptchaUrl(tab.url) && url.startsWith(LUMEN)) await api.tabs.update(tabId, { url });
+async function addWaiter(lumenTabId, sender) {
+  const state = await loadState();
+  if (!state.waiting || state.waiting.lumenTabId !== lumenTabId) state.waiting = { lumenTabId, requesters: [] };
+  if (sender && sender.tab) {
+    state.waiting.requesters = state.waiting.requesters.filter((r) => r.tabId !== sender.tab.id);
+    state.waiting.requesters.push({ tabId: sender.tab.id, windowId: sender.tab.windowId });
+  }
+  await saveState(state);
 }
 
-async function loadViaTab(id, sender) {
-  const pre = await peekBudget('lumenBudget');
-  if (pre.limited === 'hour') return pre;
-  const tabId = await getLumenTab(sender);
-  let st = await settle(tabId);
-  if (st === 'gone') {
-    console.warn('[Google Unlocked] notice', id, 'Lumen tab was closed');
-    throw new Error('Lumen tab was closed');
+let snapshotPending = null;
+
+async function fetchSnapshot() {
+  const res = await fetch(SNAPSHOT_URL, { credentials: 'omit', cache: 'no-store' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const data = await res.json();
+  const notices = data && typeof data.notices === 'object' && data.notices ? data.notices : {};
+  await api.storage.local.set({ guSnapshot: { t: Date.now(), notices } });
+  return notices;
+}
+
+async function getSnapshot() {
+  const o = await api.storage.local.get('guSnapshot');
+  const s = o.guSnapshot;
+  if (s && s.t && Date.now() - s.t < SNAPSHOT_TTL_MS && s.notices) return s.notices;
+  if (!snapshotPending) {
+    snapshotPending = fetchSnapshot().finally(() => {
+      setTimeout(() => { snapshotPending = null; }, 1000);
+    });
   }
-  for (let attempt = 0; st === 'ok' && attempt < 2; attempt++) {
-    const v = await reserve('lumenBudget');
-    if (v.limited) return v;
-    const res = await pageFetch(tabId, id);
-    if (isCaptchaUrl(res.url)) {
-      await toCaptcha(tabId, res.url);
-      st = 'captcha';
-      break;
-    }
-    if (isAnubisTitle(titleOf(res.html))) {
-      // A normal navigation lets the browser solve Anubis; this page is outside the notices limit.
-      await api.tabs.update(tabId, { url: LUMEN + 'pages/about' });
-      st = await settle(tabId);
-      continue;
-    }
-    if (res.status === 429) return blockUntilNextHour();
-    return res;
+  try {
+    return await snapshotPending;
+  } catch (e) {
+    console.warn('[Google Unlocked] snapshot', String((e && e.message) || e));
+    return {};
   }
-  await addWaiter(tabId, sender);
-  return { gate: st === 'ok' ? 'anubis' : st, lumenTabId: tabId };
 }
 
 async function loadViaToken(id, token) {
@@ -238,7 +143,23 @@ async function loadViaToken(id, token) {
   return { status: 200, url: res.url, json: await res.json() };
 }
 
-async function loadNotice(id, sender) {
+async function loadViaDirect(id) {
+  const v = await reserve('lumenBudget');
+  if (v.limited) return v;
+  let res;
+  try {
+    res = await fetch(LUMEN + 'notices/' + id, {
+      credentials: 'include',
+      headers: { Accept: 'text/html' },
+    });
+  } catch (e) {
+    return { status: 0, url: LUMEN + 'notices/' + id, html: '' };
+  }
+  if (res.status === 429) return blockUntilNextHour();
+  return { status: res.status, url: res.url || LUMEN + 'notices/' + id, html: await res.text() };
+}
+
+async function loadNotice(id) {
   const cfg = await api.storage.local.get(['lumenToken', 'tokenRejected']);
   const token = (cfg.lumenToken || '').trim();
   if (token && !cfg.tokenRejected) {
@@ -246,17 +167,21 @@ async function loadNotice(id, sender) {
     if (!r.rejected) return r;
     await api.storage.local.set({ tokenRejected: true });
   }
-  const r = await loadViaTab(id, sender);
+  const snapshot = await getSnapshot();
+  if (snapshot[id]) {
+    return { status: 200, url: LUMEN + 'notices/' + id, json: { works: snapshot[id].works || [] } };
+  }
+  const r = await loadViaDirect(id);
   if (token) r.tokenRejected = true;
   return r;
 }
 
-// Requests go through the tab strictly one after another.
 let chain = Promise.resolve();
 let closeTimer = null;
+const IDLE_CLOSE_MS = 20000;
 
-function enqueue(id, sender) {
-  const job = chain.then(() => loadNotice(id, sender));
+function enqueue(id) {
+  const job = chain.then(() => loadNotice(id));
   job.catch((e) => console.warn('[Google Unlocked] notice', id, String((e && e.message) || e)));
   chain = job.catch(() => {});
   job.finally(scheduleClose).catch(() => {});
@@ -298,15 +223,29 @@ async function focusTab(tabId, windowId) {
   return true;
 }
 
-async function openLumen() {
+async function openLumen(sender) {
   const state = await loadState();
   let tabId = state.waiting && state.waiting.lumenTabId;
-  if (!tabId || !(await getTab(tabId))) {
+  if (tabId != null && !(await getTab(tabId))) tabId = null;
+  if (tabId == null) {
     const tabs = await api.tabs.query({ url: LUMEN + '*' });
-    tabId = tabs.length ? tabs[0].id : null;
+    if (tabs.length) tabId = tabs[0].id;
   }
-  if (tabId == null) return { ok: false };
-  return { ok: await focusTab(tabId) };
+  if (tabId == null) {
+    const props = { url: LUMEN + 'pages/about', active: true };
+    if (sender && sender.tab) {
+      props.windowId = sender.tab.windowId;
+      props.index = sender.tab.index + 1;
+    }
+    const tab = await api.tabs.create(props);
+    tabId = tab.id;
+    state.ownedTabId = tabId;
+    freshTabs.add(tabId);
+    await api.storage.local.set({ [OWNED_KEY]: Date.now() });
+  }
+  await addWaiter(tabId, sender);
+  await saveState(state);
+  return { ok: await focusTab(tabId, sender && sender.tab && sender.tab.windowId) };
 }
 
 async function onLumenTabUpdated(tabId, info, tab) {
@@ -317,7 +256,6 @@ async function onLumenTabUpdated(tabId, info, tab) {
   if (isAnubisTitle(await tabTitle(tabId))) return;
   delete state.waiting;
   await saveState(state);
-  // The browser itself loaded the captcha destination, which is usually a notices page.
   if (/^\/(notices|search)/.test(new URL(tab.url).pathname)) await recordStamp('lumenBudget');
   const last = w.requesters[w.requesters.length - 1];
   if (last) await focusTab(last.tabId, last.windowId).catch(() => {});
@@ -391,15 +329,14 @@ api.tabs.onRemoved.addListener(async (tabId) => {
 api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!msg) return false;
   if (msg.type === 'openLumen') {
-    openLumen().then(sendResponse, (e) => sendResponse({ error: String((e && e.message) || e) }));
+    openLumen(sender).then(sendResponse, (e) => sendResponse({ error: String((e && e.message) || e) }));
     return true;
   }
   if (msg.type !== 'fetchNotice') return false;
-  // Only digits are allowed so this can never become an open proxy.
   if (typeof msg.id !== 'string' || !/^\d+$/.test(msg.id)) {
     sendResponse({ error: 'bad id' });
     return false;
   }
-  enqueue(msg.id, sender).then(sendResponse, (e) => sendResponse({ error: String((e && e.message) || e) }));
+  enqueue(msg.id).then(sendResponse, (e) => sendResponse({ error: String((e && e.message) || e) }));
   return true;
 });

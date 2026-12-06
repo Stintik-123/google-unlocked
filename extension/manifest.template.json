@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Google Unlocked",
-  "version": "2.4.3",
+  "version": "2.5.0",
   "description": "Shows domains removed from Google results by DMCA complaints, using the Lumen database.",
   "icons": {
     "16": "16.png",
@@ -22,7 +22,8 @@
   "host_permissions": [
     "https://lumendatabase.org/*",
     "https://www.google.com/recaptcha/*",
-    "https://www.recaptcha.net/recaptcha/*"
+    "https://www.recaptcha.net/recaptcha/*",
+    "https://raw.githubusercontent.com/Stintik-123/google-unlocked/main/data/*"
   ],
   "background": {
     "service_worker": "background.js",
