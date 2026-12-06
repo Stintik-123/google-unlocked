@@ -2,7 +2,7 @@
   'use strict';
   const api = globalThis.browser ?? chrome;
 
-  const { parseDomainList } = globalThis.GoogleUnlocked;
+  const { parseDomainList, HISTORY_KEY, SHARED_KEY } = globalThis.GoogleUnlocked;
 
   const I18N = {
     ru: {
@@ -33,6 +33,14 @@
       importLists: 'Импорт списков',
       imported: 'Списки импортированы',
       importFailed: 'Не удалось импортировать: нужен JSON с полем lists',
+      contributionLegend: 'Вклад в общий снапшот',
+      contributionHint: 'Кнопка «Поделиться жалобами с сообществом» копирует найденные жалобы в буфер обмена и открывает issue. Счётчик считает нажатия кнопки и хранится только у вас.',
+      contributionCount: (n) => `Нажатий «Поделиться»: ${n}`,
+      historyLegend: 'Журнал проверок',
+      historyHint: 'Локально, только в этом браузере: какие запросы проверялись, сколько жалоб загрузилось и сколько доменов найдено. Последние 100 записей за 90 дней.',
+      historyExport: 'Экспорт журнала',
+      historyClear: 'Очистить журнал',
+      historyEmpty: 'Пока пусто',
     },
     uk: {
       lang: 'Мова інтерфейсу',
@@ -62,6 +70,14 @@
       importLists: 'Імпорт списків',
       imported: 'Списки імпортовано',
       importFailed: 'Не вдалося імпортувати: потрібен JSON з полем lists',
+      contributionLegend: 'Внесок у спільний знімок',
+      contributionHint: 'Кнопка «Поділитися скаргами зі спільнотою» копіює знайдені скарги в буфер обміну та відкриває issue. Лічильник рахує натискання кнопки і зберігається лише у вас.',
+      contributionCount: (n) => `Натискань «Поділитися»: ${n}`,
+      historyLegend: 'Журнал перевірок',
+      historyHint: 'Локально, лише в цьому браузері: які запити перевірялися, скільки скарг завантажилося та скільки доменів знайдено. Останні 100 записів за 90 днів.',
+      historyExport: 'Експорт журналу',
+      historyClear: 'Очистити журнал',
+      historyEmpty: 'Поки порожньо',
     },
     en: {
       lang: 'Interface language',
@@ -91,6 +107,162 @@
       importLists: 'Import lists',
       imported: 'Lists imported',
       importFailed: 'Import failed: expected JSON with a lists field',
+      contributionLegend: 'Contribution to the shared snapshot',
+      contributionHint: 'The "Share complaints with the community" button copies the found complaints to the clipboard and opens an issue. The counter counts button presses and is stored only on your side.',
+      contributionCount: (n) => `Share pressed: ${n}`,
+      historyLegend: 'Check history',
+      historyHint: 'Stored locally, in this browser only: which queries were checked, how many complaints loaded and how many domains were found. The last 100 entries over 90 days.',
+      historyExport: 'Export history',
+      historyClear: 'Clear history',
+      historyEmpty: 'Nothing yet',
+    },
+    es: {
+      lang: 'Idioma de la interfaz',
+      auto: 'Auto',
+      hint: 'Opcional. Con un token de investigador de Lumen la extensión consulta las quejas directamente (60 por minuto, sin límite por hora) y muestra las URL completas.',
+      label: 'Token de Lumen',
+      save: 'Guardar',
+      saved: 'Guardado',
+      link: 'Obtener un token en lumendatabase.org',
+      autoCaptcha: 'Resolver la reCAPTCHA de Lumen automáticamente con modelos locales',
+      extensionNote: 'Instala una vez el manejador local con el comando del README. ID de esta extensión:',
+      testModels: 'Comprobar los modelos',
+      modelsLoading: 'Cargando modelos…',
+      modelsOk: 'Los dos modelos están listos',
+      modelsFailed: 'No se pudieron comprobar los modelos:',
+      modelsNotInstalled: 'La resolución automática de captchas no está instalada. Es opcional: puedes pasar la captcha a mano. Cómo instalarla está en el README.',
+      trustLegend: 'Clasificación de sitios',
+      trustHint: 'Los sitios del repositorio reciben una clasificación y se ordenan: primero «en la lista de la comunidad», luego sin verificar, luego en disputa y malware. La marca «en la lista de la comunidad» no es una garantía de seguridad. Añade tus propios dominios: tienen prioridad sobre la lista compartida.',
+      trusted: 'Marcar como «en tu lista»',
+      disputed: 'En disputa',
+      malware: 'Malware',
+      saveTrust: 'Guardar lista',
+      rejected: 'No guardado, se espera un dominio como example.com:',
+      rejectedStored: 'Se ignoran, se espera un dominio como example.com:',
+      hide: 'Ocultar sitios en disputa y malware en los resultados',
+      exportLists: 'Exportar listas',
+      importLists: 'Importar listas',
+      imported: 'Listas importadas',
+      importFailed: 'Error al importar: se espera un JSON con el campo lists',
+      contributionLegend: 'Aportación al snapshot compartido',
+      contributionHint: 'El botón «Compartir quejas con la comunidad» copia las quejas encontradas al portapapeles y abre un issue. El contador cuenta las pulsaciones y se guarda solo en tu equipo.',
+      contributionCount: (n) => `Pulsaciones de «Compartir»: ${n}`,
+      historyLegend: 'Historial de comprobaciones',
+      historyHint: 'Guardado localmente, solo en este navegador: qué búsquedas se comprobaron, cuántas quejas se cargaron y cuántos dominios se encontraron. Las últimas 100 entradas de los últimos 90 días.',
+      historyExport: 'Exportar historial',
+      historyClear: 'Borrar historial',
+      historyEmpty: 'Aún no hay nada',
+    },
+    de: {
+      lang: 'Sprache der Oberfläche',
+      auto: 'Auto',
+      hint: 'Optional. Mit einem Lumen-Forscher-Token fragt die Erweiterung Beschwerden direkt ab (60 pro Minute, ohne Stundenlimit) und zeigt vollständige URLs.',
+      label: 'Lumen-Token',
+      save: 'Speichern',
+      saved: 'Gespeichert',
+      link: 'Token auf lumendatabase.org holen',
+      autoCaptcha: 'Lumen-reCAPTCHA automatisch mit lokalen Modellen lösen',
+      extensionNote: 'Richte den lokalen Handler einmalig mit dem Befehl aus der README ein. ID dieser Erweiterung:',
+      testModels: 'Modelle prüfen',
+      modelsLoading: 'Modelle werden geladen…',
+      modelsOk: 'Beide Modelle sind bereit',
+      modelsFailed: 'Modelle konnten nicht geprüft werden:',
+      modelsNotInstalled: 'Die automatische Captcha-Lösung ist nicht installiert. Das ist optional: Die Captcha geht auch von Hand. Wie man sie installiert, steht in der README.',
+      trustLegend: 'Bewertung der Seiten',
+      trustHint: 'Seiten aus dem Repository erhalten eine Bewertung und werden sortiert: zuerst „in der Community-Liste“, dann ungeprüft, dann umstritten und Schadsoftware. Die Markierung „in der Community-Liste“ ist keine Sicherheitsgarantie. Eigene Domains haben Vorrang vor der gemeinsamen Liste.',
+      trusted: 'Als „in deiner Liste“ markieren',
+      disputed: 'Umstritten',
+      malware: 'Schadsoftware',
+      saveTrust: 'Liste speichern',
+      rejected: 'Nicht gespeichert, eine Domain wie example.com wird erwartet:',
+      rejectedStored: 'Werden ignoriert, eine Domain wie example.com wird erwartet:',
+      hide: 'Umstrittene Seiten und Schadsoftware in den Ergebnissen ausblenden',
+      exportLists: 'Listen exportieren',
+      importLists: 'Listen importieren',
+      imported: 'Listen importiert',
+      importFailed: 'Import fehlgeschlagen: ein JSON mit dem Feld lists wird erwartet',
+      contributionLegend: 'Beitrag zum gemeinsamen Schnappschuss',
+      contributionHint: 'Die Schaltfläche „Beschwerden mit der Community teilen“ kopiert gefundene Beschwerden in die Zwischenablage und öffnet ein Issue. Der Zähler zählt die Klicks und wird nur bei dir gespeichert.',
+      contributionCount: (n) => `„Teilen“ gedrückt: ${n}`,
+      historyLegend: 'Verlauf der Prüfungen',
+      historyHint: 'Nur lokal in diesem Browser gespeichert: welche Anfragen geprüft wurden, wie viele Beschwerden geladen und wie viele Domains gefunden wurden. Die letzten 100 Einträge aus 90 Tagen.',
+      historyExport: 'Verlauf exportieren',
+      historyClear: 'Verlauf löschen',
+      historyEmpty: 'Noch nichts',
+    },
+    fr: {
+      lang: 'Langue de l’interface',
+      auto: 'Auto',
+      hint: 'Facultatif. Avec un jeton de chercheur Lumen, l’extension interroge les plaintes directement (60 par minute, sans limite horaire) et affiche les URL complètes.',
+      label: 'Jeton Lumen',
+      save: 'Enregistrer',
+      saved: 'Enregistré',
+      link: 'Obtenir un jeton sur lumendatabase.org',
+      autoCaptcha: 'Résoudre automatiquement la reCAPTCHA de Lumen avec des modèles locaux',
+      extensionNote: 'Installez une fois le gestionnaire local avec la commande du README. ID de cette extension :',
+      testModels: 'Vérifier les modèles',
+      modelsLoading: 'Chargement des modèles…',
+      modelsOk: 'Les deux modèles sont prêts',
+      modelsFailed: 'Impossible de vérifier les modèles :',
+      modelsNotInstalled: 'La résolution automatique des captchas n’est pas installée. C’est facultatif : vous pouvez passer la captcha à la main. Voir le README pour l’installation.',
+      trustLegend: 'Classement des sites',
+      trustHint: 'Les sites du dépôt reçoivent un classement et sont triés : d’abord « sur la liste communautaire », puis non vérifiés, puis contestés et maliciels. La mention « sur la liste communautaire » ne garantit pas la sécurité. Ajoutez vos propres domaines : ils priment sur la liste commune.',
+      trusted: 'Marquer comme « dans votre liste »',
+      disputed: 'Contestés',
+      malware: 'Maliciels',
+      saveTrust: 'Enregistrer la liste',
+      rejected: 'Non enregistré, un domaine comme example.com est attendu :',
+      rejectedStored: 'Ignorés, un domaine comme example.com est attendu :',
+      hide: 'Masquer les sites contestés et les maliciels dans les résultats',
+      exportLists: 'Exporter les listes',
+      importLists: 'Importer les listes',
+      imported: 'Listes importées',
+      importFailed: 'Échec de l’import : un JSON avec le champ lists est attendu',
+      contributionLegend: 'Contribution au snapshot communautaire',
+      contributionHint: 'Le bouton « Partager les plaintes avec la communauté » copie les plaintes trouvées dans le presse-papiers et ouvre une issue. Le compteur compte les clics et n’est enregistré que chez vous.',
+      contributionCount: (n) => `Clics sur « Partager » : ${n}`,
+      historyLegend: 'Historique des vérifications',
+      historyHint: 'Enregistré localement, dans ce navigateur uniquement : quelles requêtes ont été vérifiées, combien de plaintes chargées et combien de domaines trouvés. Les 100 dernières entrées sur 90 jours.',
+      historyExport: 'Exporter l’historique',
+      historyClear: 'Effacer l’historique',
+      historyEmpty: 'Rien pour l’instant',
+    },
+    pt: {
+      lang: 'Idioma da interface',
+      auto: 'Auto',
+      hint: 'Opcional. Com um token de pesquisador do Lumen, a extensão consulta as reclamações diretamente (60 por minuto, sem limite por hora) e mostra as URLs completas.',
+      label: 'Token do Lumen',
+      save: 'Salvar',
+      saved: 'Salvo',
+      link: 'Obter um token em lumendatabase.org',
+      autoCaptcha: 'Resolver a reCAPTCHA do Lumen automaticamente com modelos locais',
+      extensionNote: 'Instale uma vez o manipulador local com o comando do README. ID desta extensão:',
+      testModels: 'Verificar os modelos',
+      modelsLoading: 'Carregando modelos…',
+      modelsOk: 'Os dois modelos estão prontos',
+      modelsFailed: 'Não foi possível verificar os modelos:',
+      modelsNotInstalled: 'A resolução automática de captchas não está instalada. Isso é opcional: dá para passar a captcha à mão. Veja o README para instalar.',
+      trustLegend: 'Classificação dos sites',
+      trustHint: 'Sites do repositório recebem uma classificação e são ordenados: primeiro «na lista da comunidade», depois não verificados, depois em disputa e malware. A marca «na lista da comunidade» não garante segurança. Adicione seus próprios domínios: eles têm prioridade sobre a lista compartilhada.',
+      trusted: 'Marcar como «na sua lista»',
+      disputed: 'Em disputa',
+      malware: 'Malware',
+      saveTrust: 'Salvar lista',
+      rejected: 'Não salvo, espera-se um domínio como example.com:',
+      rejectedStored: 'Ignorados, espera-se um domínio como example.com:',
+      hide: 'Ocultar sites em disputa e malware nos resultados',
+      exportLists: 'Exportar listas',
+      importLists: 'Importar listas',
+      imported: 'Listas importadas',
+      importFailed: 'Falha na importação: espera-se um JSON com o campo lists',
+      contributionLegend: 'Contribuição para o snapshot compartilhado',
+      contributionHint: 'O botão «Compartilhar reclamações com a comunidade» copia as reclamações encontradas para a área de transferência e abre uma issue. O contador conta os cliques e fica salvo apenas no seu navegador.',
+      contributionCount: (n) => `Cliques em «Compartilhar»: ${n}`,
+      historyLegend: 'Histórico de verificações',
+      historyHint: 'Salvo localmente, apenas neste navegador: quais consultas foram verificadas, quantas reclamações carregaram e quantos domínios foram encontrados. As últimas 100 entradas dos últimos 90 dias.',
+      historyExport: 'Exportar histórico',
+      historyClear: 'Limpar histórico',
+      historyEmpty: 'Nada por enquanto',
     },
   };
 
@@ -104,8 +276,12 @@
     if ((navigator.userAgent || '').includes('Android')) document.body.classList.add('android');
   });
   let lang = 'en';
+  let lastChoice;
+  let sharedCount = 0;
+  let historyEntries = [];
 
   function applyLang(choice) {
+    lastChoice = choice;
     const chosen = Object.keys(I18N).includes(choice);
     const browserLang = (navigator.language || '').toLowerCase();
     lang = chosen ? choice : Object.keys(I18N).find((code) => browserLang.startsWith(code)) || 'en';
@@ -130,6 +306,14 @@
     $('hide-unsafe-label').textContent = t.hide;
     $('export-lists').textContent = t.exportLists;
     $('import-lists').textContent = t.importLists;
+    $('contribution-legend').textContent = t.contributionLegend;
+    $('contribution-hint').textContent = t.contributionHint;
+    $('contribution-count').textContent = t.contributionCount(sharedCount);
+    $('history-legend').textContent = t.historyLegend;
+    $('history-hint').textContent = t.historyHint;
+    $('export-history').textContent = t.historyExport;
+    $('clear-history').textContent = t.historyClear;
+    $('history-status').textContent = historyEntries.length ? String(historyEntries.length) : t.historyEmpty;
     // The extension ID follows the note in a code block.
     if (!$('extension-id')) {
       const code = document.createElement('code');
@@ -248,5 +432,21 @@
     } catch (e) {
       $('trust-status').textContent = t.importFailed;
     }
+  });
+
+  api.storage.local.get([HISTORY_KEY, SHARED_KEY]).then((o) => {
+    sharedCount = (o[SHARED_KEY] && Number(o[SHARED_KEY].count)) || 0;
+    historyEntries = Array.isArray(o[HISTORY_KEY]) ? o[HISTORY_KEY] : [];
+    applyLang(lastChoice);
+  }).catch(() => {});
+
+  $('export-history').addEventListener('click', () => {
+    download('google-unlocked-history.json', JSON.stringify({ source: 'google-unlocked', exported: new Date().toISOString(), history: historyEntries }, null, 2));
+  });
+
+  $('clear-history').addEventListener('click', async () => {
+    historyEntries = [];
+    await api.storage.local.set({ [HISTORY_KEY]: [] });
+    applyLang(lastChoice);
   });
 })();

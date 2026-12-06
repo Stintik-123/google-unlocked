@@ -178,7 +178,7 @@ The service Lumen tab closes itself 20 seconds after the last request and is not
 
 ## Interface language
 
-Russian, Ukrainian and English are available. The default is "Auto": the block in the results follows the language of the Google page, or the browser language if the page does not declare one; the settings page follows the browser language. Any other language falls back to English.
+Russian, Ukrainian, English, Spanish, German, French and Portuguese are available. The default is "Auto": the block in the results follows the language of the Google page, or the browser language if the page does not declare one; the settings page follows the browser language. Any other language falls back to English.
 
 You can pick a language in the settings. The choice is stored in the browser profile and applies to the settings page and to the block, even when the Google page itself is in another language. In the userscript the language, including "Auto", is picked from the script manager menu.
 
@@ -245,7 +245,7 @@ You can paste a domain or a whole address: the scheme, `www.`, port and path are
 
 ### Updating the list
 
-The list is built by `scripts/update-trust-base.mjs` from exported community sources instead of being edited by hand. Once a month the `update-trust-base.yml` workflow fetches fresh sources itself (`scripts/fetch-trust-sources.mjs` — the r/Piracy wiki and the FMHY snapshot from the MegaThread repository), rebuilds the list, runs the tests and commits when something changed.
+The list is built by `scripts/update-trust-base.mjs` from exported community sources instead of being edited by hand. Every two weeks the `update-trust-base.yml` workflow fetches fresh sources itself (`scripts/fetch-trust-sources.mjs` — the r/Piracy wiki and the FMHY snapshot from the MegaThread repository), rebuilds the list, runs the tests and commits when something changed.
 
 Manually:
 
@@ -265,7 +265,15 @@ A [Lumen researcher token](https://lumendatabase.org/pages/researchers#key) can 
 
 Popular searches are the same for everyone, so loaded complaints can be shared. The results block has a **"Share complaints with the community"** button: it copies the JSON and opens a new issue form — paste the JSON and submit (the `cache-share` label is added by the aggregator script or by hand). CI folds accepted data into `data/notice-cache.json`, and the extension starts answering from the snapshot without spending the Lumen budget and without showing the captcha.
 
-Format: `{"notices": {"<notice id>": {"works": [{"description": "...", "infringing_urls": ["https://..."], "domains": [{"domain": "example.com", "count": 3}]}]}}}`. Your own lists can be moved between devices with the "Export lists" and "Import lists" buttons in the settings.
+Format: `{"notices": {"<notice id>": {"works": [{"description": "...", "infringing_urls": ["https://..."], "domains": [{"domain": "example.com", "count": 3}]}]}}}`. Your own lists can be moved between devices with the "Export lists" and "Import lists" buttons in the settings. The settings also show your contribution counter — how many times the "Share" button was pressed.
+
+## Check history
+
+Every finished check is stored locally (in this browser only, up to 100 entries over 90 days): the query, how many complaints loaded, how many were removed and how many domains were found. A repeated query updates its row instead of adding a duplicate. The settings have "Export history" (JSON file) and "Clear history" buttons; in the userscript the export lives in the script manager menu.
+
+## Userscript update check
+
+Once a day the userscript compares its version against `package.json` in the repository. When a new release is out, the script manager menu gets a command with a link to the Releases page; the check can also be run manually.
 
 The token is stored locally in the browser settings and is only sent to Lumen. Do not put it into the project files.
 

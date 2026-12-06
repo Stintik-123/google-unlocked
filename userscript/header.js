@@ -8,8 +8,10 @@
 // @grant        GM_xmlhttpRequest
 // @grant        GM_getValue
 // @grant        GM_setValue
+// @grant        GM_setClipboard
 // @grant        GM_registerMenuCommand
 // @connect      lumendatabase.org
+// @connect      raw.githubusercontent.com
 // @noframes
 // @run-at       document-idle
 // ==/UserScript==

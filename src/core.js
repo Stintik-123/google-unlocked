@@ -124,6 +124,154 @@
       shareCopied: 'JSON copied — paste it into the opened issue form',
       shareFailed: 'Could not copy, please try again',
     },
+    es: {
+      title: 'Sitios eliminados de los resultados por quejas DMCA',
+      progress: (k, n) => `Cargadas ${k} de ${n} quejas`,
+      failed: (f) => `No se pudieron cargar: ${f}`,
+      unavailable: (n) => `No disponibles: ${n}`,
+      reasonError: (m) => `error: ${m}`,
+      reasonGone: 'no disponible (eliminada u oculta en Lumen)',
+      urls: (n) => `${n} URL${n === 1 ? '' : 's'}`,
+      search: 'buscar en el sitio',
+      vtTitle: 'Comprobar el dominio en VirusTotal',
+      complaints: 'Quejas:',
+      empty: 'No se encontraron dominios en las quejas cargadas.',
+      gate: 'Lumen pide confirmar que eres humano. Abre Lumen, pasa la verificación (basta una vez por sesión) y vuelve a esta pestaña.',
+      gateTab: 'Abrimos una pestaña de Lumen: pasa la verificación allí y volveremos aquí solos.',
+      limited: (time) => `Límite de Lumen: continuaremos a las ${time}`,
+      tokenRejected: 'El token de Lumen fue rechazado, seguimos sin él.',
+      open: 'Abrir Lumen',
+      retry: 'Reintentar',
+      showAll: (n) => `Mostrar todo (${n})`,
+      showLess: 'Mostrar menos',
+      trusted: 'en la lista de la comunidad',
+      userTrusted: 'en tu lista',
+      unverified: 'sin verificar',
+      disputed: 'en disputa',
+      malware: 'malware',
+      source: 'Fuente',
+      noSource: 'sin fuente indicada',
+      userSource: 'tu lista',
+      hidden: (n) => `ocultos: ${n}`,
+      feedback: '¿No estás de acuerdo con que un sitio sea inseguro, o quieres ayudar? ',
+      feedbackLink: 'Abre un issue en GitHub',
+      searchOther: 'Las quejas fueron eliminadas o no se cargaron — buscar esta consulta:',
+      searchOtherEmpty: 'Buscar esta consulta en otros buscadores:',
+      share: 'Compartir quejas con la comunidad',
+      shareCopied: 'JSON copiado — pégalo en el formulario de issue abierto',
+      shareFailed: 'No se pudo copiar, inténtalo de nuevo',
+    },
+    de: {
+      title: 'Per DMCA-Beschwerden aus den Ergebnissen entfernte Seiten',
+      progress: (k, n) => `${k} von ${n} Beschwerden geladen`,
+      failed: (f) => `Laden fehlgeschlagen: ${f}`,
+      unavailable: (n) => `Nicht verfügbar: ${n}`,
+      reasonError: (m) => `Fehler: ${m}`,
+      reasonGone: 'nicht verfügbar (in Lumen entfernt oder versteckt)',
+      urls: (n) => `${n} URL${n === 1 ? '' : 's'}`,
+      search: 'auf der Seite suchen',
+      vtTitle: 'Domain auf VirusTotal prüfen',
+      complaints: 'Beschwerden:',
+      empty: 'In den geladenen Beschwerden wurden keine Domains gefunden.',
+      gate: 'Lumen möchte bestätigt haben, dass du kein Bot bist. Öffne Lumen, schließe die Prüfung ab (einmal pro Sitzung genügt) und kehre zu diesem Tab zurück.',
+      gateTab: 'Wir haben einen Lumen-Tab geöffnet: Schließe dort die Prüfung ab, wir kommen von selbst hierher zurück.',
+      limited: (time) => `Lumen-Limit: Weiter geht es um ${time}`,
+      tokenRejected: 'Das Lumen-Token wurde abgelehnt, wir arbeiten ohne es.',
+      open: 'Lumen öffnen',
+      retry: 'Erneut versuchen',
+      showAll: (n) => `Alle anzeigen (${n})`,
+      showLess: 'Weniger anzeigen',
+      trusted: 'in der Community-Liste',
+      userTrusted: 'in deiner Liste',
+      unverified: 'ungeprüft',
+      disputed: 'umstritten',
+      malware: 'Schadsoftware',
+      source: 'Quelle',
+      noSource: 'keine Quelle angegeben',
+      userSource: 'deine Liste',
+      hidden: (n) => `ausgeblendet: ${n}`,
+      feedback: 'Meinst du, eine Seite ist zu Unrecht als unsicher markiert, oder möchtest du helfen? ',
+      feedbackLink: 'Öffne ein Issue auf GitHub',
+      searchOther: 'Beschwerden entfernt oder Laden fehlgeschlagen — diese Anfrage anderswo suchen:',
+      searchOtherEmpty: 'Diese Anfrage in anderen Suchmaschinen suchen:',
+      share: 'Beschwerden mit der Community teilen',
+      shareCopied: 'JSON kopiert — füge es in das geöffnete Issue-Formular ein',
+      shareFailed: 'Kopieren fehlgeschlagen, bitte erneut versuchen',
+    },
+    fr: {
+      title: 'Sites retirés des résultats à la suite de plaintes DMCA',
+      progress: (k, n) => `${k} plaintes chargées sur ${n}`,
+      failed: (f) => `Échec du chargement : ${f}`,
+      unavailable: (n) => `Indisponibles : ${n}`,
+      reasonError: (m) => `erreur : ${m}`,
+      reasonGone: 'indisponible (supprimée ou masquée dans Lumen)',
+      urls: (n) => `${n} URL`,
+      search: 'chercher sur le site',
+      vtTitle: 'Vérifier le domaine sur VirusTotal',
+      complaints: 'Plaintes :',
+      empty: 'Aucun domaine trouvé dans les plaintes chargées.',
+      gate: 'Lumen demande de confirmer que vous êtes humain. Ouvrez Lumen, passez la vérification (une fois par session suffit) puis revenez à cet onglet.',
+      gateTab: 'Nous avons ouvert un onglet Lumen : passez la vérification là-bas, nous reviendrons ici automatiquement.',
+      limited: (time) => `Limite de Lumen : reprise à ${time}`,
+      tokenRejected: 'Le jeton Lumen a été refusé, nous continuons sans lui.',
+      open: 'Ouvrir Lumen',
+      retry: 'Réessayer',
+      showAll: (n) => `Tout afficher (${n})`,
+      showLess: 'Réduire',
+      trusted: 'sur la liste communautaire',
+      userTrusted: 'dans votre liste',
+      unverified: 'non vérifié',
+      disputed: 'contesté',
+      malware: 'maliciel',
+      source: 'Source',
+      noSource: 'aucune source indiquée',
+      userSource: 'votre liste',
+      hidden: (n) => `masqués : ${n}`,
+      feedback: 'Vous n’êtes pas d’accord avec le classement d’un site comme dangereux, ou vous voulez aider ? ',
+      feedbackLink: 'Ouvrez une issue sur GitHub',
+      searchOther: 'Plaintes supprimées ou échec du chargement — chercher cette requête ailleurs :',
+      searchOtherEmpty: 'Chercher cette requête dans d’autres moteurs :',
+      share: 'Partager les plaintes avec la communauté',
+      shareCopied: 'JSON copié — collez-le dans le formulaire d’issue ouvert',
+      shareFailed: 'Impossible de copier, réessayez',
+    },
+    pt: {
+      title: 'Sites removidos dos resultados por reclamações DMCA',
+      progress: (k, n) => `Carregadas ${k} de ${n} reclamações`,
+      failed: (f) => `Falha ao carregar: ${f}`,
+      unavailable: (n) => `Indisponíveis: ${n}`,
+      reasonError: (m) => `erro: ${m}`,
+      reasonGone: 'indisponível (removida ou oculta no Lumen)',
+      urls: (n) => `${n} URL${n === 1 ? '' : 's'}`,
+      search: 'buscar no site',
+      vtTitle: 'Verificar o domínio no VirusTotal',
+      complaints: 'Reclamações:',
+      empty: 'Nenhum domínio encontrado nas reclamações carregadas.',
+      gate: 'O Lumen pede para confirmar que você é humano. Abra o Lumen, passe na verificação (uma vez por sessão basta) e volte a esta aba.',
+      gateTab: 'Abrimos uma aba do Lumen: passe na verificação lá e voltaremos para cá automaticamente.',
+      limited: (time) => `Limite do Lumen: continuaremos às ${time}`,
+      tokenRejected: 'O token do Lumen foi rejeitado, seguimos sem ele.',
+      open: 'Abrir o Lumen',
+      retry: 'Tentar novamente',
+      showAll: (n) => `Mostrar tudo (${n})`,
+      showLess: 'Mostrar menos',
+      trusted: 'na lista da comunidade',
+      userTrusted: 'na sua lista',
+      unverified: 'não verificado',
+      disputed: 'em disputa',
+      malware: 'malware',
+      source: 'Fonte',
+      noSource: 'fonte não indicada',
+      userSource: 'sua lista',
+      hidden: (n) => `ocultos: ${n}`,
+      feedback: 'Discorda de um site ser considerado inseguro ou quer ajudar? ',
+      feedbackLink: 'Abra uma issue no GitHub',
+      searchOther: 'Reclamações removidas ou falha no carregamento — buscar esta consulta em outro lugar:',
+      searchOtherEmpty: 'Buscar esta consulta em outros buscadores:',
+      share: 'Compartilhar reclamações com a comunidade',
+      shareCopied: 'JSON copiado — cole no formulário de issue aberto',
+      shareFailed: 'Não foi possível copiar, tente novamente',
+    },
   };
 
   const MINUTE = 60000;
@@ -233,6 +381,53 @@
     return { source: 'google-unlocked', notices };
   }
 
+  const HISTORY_KEY = 'gu:history';
+  const SHARED_KEY = 'gu:shared';
+  const HISTORY_LIMIT = 100;
+  const HISTORY_TTL_MS = 90 * 24 * 60 * 60 * 1000;
+
+  // One row per finished check: what was searched, how much loaded, how many domains came out.
+  function buildHistoryEntry(query, ids, results, unavailable, failed, nowMs) {
+    const domains = new Set();
+    for (const r of (results instanceof Map ? results.values() : [])) {
+      for (const w of (r && r.works) || []) {
+        for (const d of (w && w.domains) || []) domains.add(d.domain);
+      }
+    }
+    return {
+      q: String(query || '').slice(0, 300),
+      t: nowMs,
+      notices: ids.length,
+      loaded: results.size - unavailable.size,
+      unavailable: unavailable.size,
+      failed: failed.size,
+      domains: domains.size,
+    };
+  }
+
+  // The same query replaces its previous row; everything older than the TTL falls off, then the cap cuts the tail.
+  function appendHistory(list, entry, nowMs) {
+    const kept = (Array.isArray(list) ? list : []).filter((e) => e && typeof e === 'object' && e.q && typeof e.t === 'number' && nowMs - e.t < HISTORY_TTL_MS);
+    const same = kept.findIndex((e) => e.q === entry.q);
+    if (same !== -1) kept[same] = entry;
+    else kept.push(entry);
+    return kept.slice(-HISTORY_LIMIT);
+  }
+
+  function isNewerVersion(latest, current) {
+    const parse = (v) => String(v || '').trim().replace(/^v/i, '').split('.').map((s) => parseInt(s, 10));
+    const a = parse(latest);
+    const b = parse(current);
+    if (!a.length || !b.length || a.some((n) => !Number.isFinite(n)) || b.some((n) => !Number.isFinite(n))) return false;
+    const len = Math.max(a.length, b.length);
+    for (let i = 0; i < len; i++) {
+      const x = a[i] || 0;
+      const y = b[i] || 0;
+      if (x !== y) return x > y;
+    }
+    return false;
+  }
+
   function parseSnapshotJson(json) {
     const root = json && typeof json === 'object' ? json : null;
     const notices = root && typeof root.notices === 'object' && root.notices ? root.notices : {};
@@ -279,8 +474,9 @@
 
   function strings(lang) {
     const l = String(lang || '').toLowerCase();
-    if (l.startsWith('ru')) return STRINGS.ru;
-    if (l.startsWith('uk')) return STRINGS.uk;
+    for (const code of Object.keys(STRINGS)) {
+      if (l.startsWith(code)) return STRINGS[code];
+    }
     return STRINGS.en;
   }
 
@@ -463,7 +659,7 @@
       },
       hideUnsafe: o.hideUnsafe === true,
       // Undefined lets run() pick the language of the page or the browser.
-      language: ['ru', 'uk', 'en'].includes(o.lang) ? o.lang : undefined,
+      language: Object.keys(STRINGS).includes(o.lang) ? o.lang : undefined,
     };
   }
 
@@ -661,6 +857,7 @@
     async function shareComplaints() {
       const payload = buildSharePayload([...results.entries()].filter(([id]) => !unavailable.has(id)));
       const ok = await copyText(JSON.stringify(payload));
+      if (ok) await bumpSharedCount();
       shareStatus = ok ? t.shareCopied : t.shareFailed;
       render();
       if (ok && doc.defaultView && doc.defaultView.open) {
@@ -681,6 +878,23 @@
       try {
         await storage.set(CACHE_PREFIX + id, { t: now(), data });
       } catch (e) { /* cache is optional */ }
+    }
+
+    async function bumpSharedCount() {
+      try {
+        const prev = await storage.get(SHARED_KEY);
+        await storage.set(SHARED_KEY, { count: (((prev && prev.count) || 0) | 0) + 1, t: now() });
+      } catch (e) { /* counter is optional */ }
+    }
+
+    async function recordHistory() {
+      try {
+        const q = new URL(loc.href).searchParams.get('q') || '';
+        if (!q) return;
+        const prev = await storage.get(HISTORY_KEY);
+        const entry = buildHistoryEntry(q, ids, results, unavailable, failed, now());
+        await storage.set(HISTORY_KEY, appendHistory(prev, entry, now()));
+      } catch (e) { /* history is optional */ }
     }
 
     function firstPendingId() {
@@ -963,6 +1177,7 @@
           render();
         }
         status = 'done';
+        await recordHistory();
         if (observer) {
           observer.disconnect();
           observer = null;
@@ -1030,7 +1245,7 @@
     };
   }
 
-  const api = { budgetCheck, parseNoticeJson, parseSnapshotJson, nextHourStart, LIMITS_ANON, LIMITS_TOKEN, findNoticeIds, detectGate, parseNotice, aggregate, buildSiteSearchUrl, buildVirusTotalUrl, buildEngineSearchUrl, ENGINE_LABELS, buildSharePayload, run, strings, trustStatus, trustSource, matchesList, normalizeDomain, parseDomainList, readSettings, TRUSTED_BASE, TRUST_LEVELS, BLOCK_ID };
+  const api = { budgetCheck, parseNoticeJson, parseSnapshotJson, nextHourStart, LIMITS_ANON, LIMITS_TOKEN, findNoticeIds, detectGate, parseNotice, aggregate, buildSiteSearchUrl, buildVirusTotalUrl, buildEngineSearchUrl, ENGINE_LABELS, buildSharePayload, buildHistoryEntry, appendHistory, isNewerVersion, HISTORY_KEY, SHARED_KEY, HISTORY_LIMIT, run, strings, trustStatus, trustSource, matchesList, normalizeDomain, parseDomainList, readSettings, TRUSTED_BASE, TRUST_LEVELS, BLOCK_ID };
   globalThis.GoogleUnlocked = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();

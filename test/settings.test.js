@@ -64,7 +64,7 @@ test('content: stored settings are passed on, old list values are normalized', a
 test('userscript: a storage failure still starts the block and the menu', async () => {
   const { runs, menu } = await runGlue(() => { throw new Error('boom'); });
   assertDefaults(runs);
-  assert.strictEqual(menu.length, 5);
+  assert.strictEqual(menu.length, 11);
 });
 
 test('userscript: the menu offers Auto and marks the current language', async () => {
@@ -102,7 +102,7 @@ test('options: core.js is loaded before options.js', () => {
 });
 
 test('options: Auto is the default and follows the browser, English is the fallback', async () => {
-  for (const [browser, label] of [['ru-RU', 'Язык интерфейса'], ['uk', 'Мова інтерфейсу'], ['en-GB', 'Interface language'], ['de', 'Interface language']]) {
+  for (const [browser, label] of [['ru-RU', 'Язык интерфейса'], ['uk', 'Мова інтерфейсу'], ['en-GB', 'Interface language'], ['ja', 'Interface language']]) {
     const { $ } = await openOptions({}, browser);
     assert.strictEqual($('lang').value, 'auto');
     assert.strictEqual($('lang-label').textContent, label);
@@ -124,7 +124,22 @@ test('options: every language has every string', () => {
   const src = read('extension/options.js');
   const I18N = vm.runInNewContext('(' + /const I18N = (\{[\s\S]*?\n  \});/.exec(src)[1] + ')');
   const keys = Object.keys(I18N.ru).sort();
-  for (const code of ['uk', 'en']) assert.deepStrictEqual(Object.keys(I18N[code]).sort(), keys, code);
+  for (const code of ['uk', 'en', 'es', 'de', 'fr', 'pt']) assert.deepStrictEqual(Object.keys(I18N[code]).sort(), keys, code);
+});
+
+test('options: contribution counter and history are shown and can be cleared', async () => {
+  const stored = {
+    lang: 'en',
+    [core.SHARED_KEY]: { count: 3, t: 1 },
+    [core.HISTORY_KEY]: [{ q: 'a', t: 1 }, { q: 'b', t: 2 }],
+  };
+  const { $, fire } = await openOptions(stored);
+  assert.strictEqual($('contribution-count').textContent, 'Share pressed: 3');
+  assert.strictEqual($('history-status').textContent, '2');
+  await fire('clear-history', 'click');
+  assert.deepStrictEqual(stored[core.HISTORY_KEY], []);
+  assert.strictEqual($('history-status').textContent, 'Nothing yet');
+  assert.strictEqual($('lang').value, 'en');
 });
 
 test('options: saved entries are normalized, rejected ones are shown and kept in the field', async () => {

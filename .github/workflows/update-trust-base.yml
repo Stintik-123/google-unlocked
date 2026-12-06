@@ -2,7 +2,7 @@ name: Update trust base
 
 on:
   schedule:
-    - cron: '47 5 3 * *'
+    - cron: '47 5 3,17 * *'
   workflow_dispatch:
 
 permissions: {}

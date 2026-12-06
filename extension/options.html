@@ -32,6 +32,10 @@
     <option value="ru">Русский</option>
     <option value="uk">Українська</option>
     <option value="en">English</option>
+    <option value="es">Español</option>
+    <option value="de">Deutsch</option>
+    <option value="fr">Français</option>
+    <option value="pt">Português</option>
   </select>
 </p>
 <hr>
@@ -63,6 +67,20 @@
     <button id="export-lists" type="button"></button>
     <button id="import-lists" type="button"></button>
     <input id="import-file" type="file" accept="application/json,.json" hidden>
+  </p>
+</fieldset>
+<fieldset>
+  <legend id="contribution-legend"></legend>
+  <p class="hint" id="contribution-hint"></p>
+  <p id="contribution-count"></p>
+</fieldset>
+<fieldset>
+  <legend id="history-legend"></legend>
+  <p class="hint" id="history-hint"></p>
+  <p>
+    <button id="export-history" type="button"></button>
+    <button id="clear-history" type="button"></button>
+    <span id="history-status" role="status"></span>
   </p>
 </fieldset>
 <script src="core.js"></script>

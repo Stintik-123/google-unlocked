@@ -173,7 +173,7 @@ test('language: ru / uk / other, page lang beats navigator', async () => {
   assert.strictEqual(core.strings('uk-UA').retry, 'Повторити');
   assert.strictEqual(core.strings('en').retry, 'Retry');
   assert.strictEqual(core.strings('en-GB').retry, 'Retry');
-  assert.strictEqual(core.strings('de').retry, 'Retry');
+  assert.strictEqual(core.strings('ja').retry, 'Retry');
   assert.strictEqual(core.strings('').retry, 'Retry');
   const env = makeEnv();
   env.document.documentElement.setAttribute('lang', 'ru');
