@@ -334,6 +334,8 @@ npm run build
 
 Для Firefox с постоянной установкой вместо `npm run build` используйте `npm run build:artifacts` — она собирает обычный `dist/` и дополнительно `.xpi` и `.zip` для Chrome.
 
+Как выпускать релизы (теги, версии, что нельзя править задним числом) — [docs/RELEASE.md](docs/RELEASE.md).
+
 Перезагрузите расширение на странице управления дополнениями и обновите вкладки Google / Lumen. Если изменились Python-зависимости или расположение проекта, повторно запустите установщик.
 
 Проверки обработчика после его установки:
@@ -361,6 +363,10 @@ npm run build
 Проект основан на [Ibit-to/google-unlocked](https://github.com/Ibit-to/google-unlocked). Модели и параметры распознавания происходят из [Free AI ReCaptcha Solver by Raptor](https://github.com/CaptchaRaptor/captchaplugin); их лицензия MIT сохранена в [native/models/LICENSE](native/models/LICENSE).
 
 Спасибо [Stintik-123](https://github.com/Stintik-123) за рейтинг сайтов и английский перевод (PR #1).
+
+## Дорожная карта
+
+План развития — в [ROADMAP.md](ROADMAP.md) ([English](ROADMAP.en.md)): кроссплатформенность, новые браузеры, мобильные устройства, автотесты.
 
 ## Лицензия
 

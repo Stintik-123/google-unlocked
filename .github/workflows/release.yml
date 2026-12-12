@@ -21,11 +21,21 @@ jobs:
         with:
           node-version: 22
 
-      - name: Check that the tag matches the manifest version
+      - name: Check that the tag matches the version in the manifest, package.json and the userscript
         run: |
           version="$(node -p "require('./extension/manifest.template.json').version")"
           if [ "$GITHUB_REF_NAME" != "v$version" ]; then
             echo "::error::tag $GITHUB_REF_NAME does not match manifest version $version"
+            exit 1
+          fi
+          pkg="$(node -p "require('./package.json').version")"
+          if [ "$pkg" != "$version" ]; then
+            echo "::error::package.json version $pkg does not match manifest version $version"
+            exit 1
+          fi
+          script="$(grep -oE '^// @version[[:space:]]+[0-9.]+' userscript/header.js | awk '{print $3}')"
+          if [ "$script" != "$version" ]; then
+            echo "::error::userscript version $script does not match manifest version $version"
             exit 1
           fi
 

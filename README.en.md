@@ -334,6 +334,8 @@ npm run build
 
 For Firefox with a permanent install use `npm run build:artifacts` instead of `npm run build` — it builds the regular `dist/` plus the `.xpi` and the Chrome `.zip`.
 
+How to cut releases (tags, versions, what must never be edited after the fact) — [docs/RELEASE.md](docs/RELEASE.md).
+
 Reload the extension on the add-ons page and refresh the Google / Lumen tabs. If the Python dependencies or the project location changed, run the installer again.
 
 Checks of the handler after installing it:
@@ -361,6 +363,10 @@ The `dist/` builds, the dependencies, the virtual environment and the machine se
 The project is based on [Ibit-to/google-unlocked](https://github.com/Ibit-to/google-unlocked). The models and the recognition settings come from [Free AI ReCaptcha Solver by Raptor](https://github.com/CaptchaRaptor/captchaplugin); their MIT license is kept in [native/models/LICENSE](native/models/LICENSE).
 
 Thanks to [Stintik-123](https://github.com/Stintik-123) for the site rating and the English translation (PR #1).
+
+## Roadmap
+
+The development plan lives in [ROADMAP.en.md](ROADMAP.en.md) ([Russian](ROADMAP.md)): cross-platform support, new browsers, mobile devices, automated tests.
 
 ## License
 
