@@ -42,7 +42,7 @@ $firefoxData.allowed_extensions = @('google-unlocked@stintik', 'google-unlocked@
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 [IO.File]::WriteAllText($chromeManifest, ($chromeData | ConvertTo-Json), $utf8)
 [IO.File]::WriteAllText($firefoxManifest, ($firefoxData | ConvertTo-Json), $utf8)
-foreach ($vendor in @('Google\Chrome', 'Microsoft\Edge', 'Mozilla')) {
+foreach ($vendor in @('Google\Chrome', 'Microsoft\Edge', 'BraveSoftware\Brave-Browser', 'Opera Software', 'Vivaldi', 'Mozilla')) {
     $key = "HKCU:\Software\$vendor\NativeMessagingHosts\org.google_unlocked.captcha"
     New-Item -Path $key -Force | Out-Null
     $manifest = if ($vendor -eq 'Mozilla') { $firefoxManifest } else { $chromeManifest }

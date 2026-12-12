@@ -20,6 +20,9 @@
       modelsOk: 'Обе модели готовы к работе',
       modelsFailed: 'Не удалось проверить модели:',
       modelsNotInstalled: 'Автоматическое решение капчи не установлено. Это необязательно: капчу можно пройти руками. Как установить — в README.',
+      modelsHintWin: 'Windows: установите обработчик командой native/install.ps1 из папки проекта.',
+      modelsHintUnix: 'macOS и Linux: установите обработчик командой bash native/install.sh из папки проекта.',
+      modelsHintAndroid: 'На Android автоматическое решение недоступно: капчу можно пройти вручную.',
       trustLegend: 'Рейтинг сайтов',
       trustHint: 'Сайты из репозитория получают рейтинг и сортируются: сначала «в списке сообщества», потом непроверенные, потом спорные и малварь. Отметка «в списке сообщества» — не гарантия безопасности. Добавьте свои домены — они имеют приоритет над общим списком.',
       trusted: 'Отмечать как «в вашем списке»',
@@ -57,6 +60,9 @@
       modelsOk: 'Обидві моделі готові до роботи',
       modelsFailed: 'Не вдалося перевірити моделі:',
       modelsNotInstalled: 'Автоматичне розв’язання капчі не встановлено. Це необов’язково: капчу можна пройти вручну. Як установити — у README.',
+      modelsHintWin: 'Windows: установіть обробник командою native/install.ps1 з папки проєкту.',
+      modelsHintUnix: 'macOS і Linux: установіть обробник командою bash native/install.sh з папки проєкту.',
+      modelsHintAndroid: 'На Android автоматичне розв’язання недоступне: капчу можна пройти вручну.',
       trustLegend: 'Рейтинг сайтів',
       trustHint: 'Сайти з репозиторію отримують рейтинг і сортуються: спочатку «у списку спільноти», потім неперевірені, потім спірні та малвар. Позначка «у списку спільноти» — не гарантія безпеки. Додайте свої домени — вони мають пріоритет над спільним списком.',
       trusted: 'Позначати як «у вашому списку»',
@@ -94,6 +100,9 @@
       modelsOk: 'Both models are ready',
       modelsFailed: 'Could not check the models:',
       modelsNotInstalled: 'Automatic captcha solving is not installed. It is optional: you can pass the captcha by hand. See the README for how to install it.',
+      modelsHintWin: 'Windows: install the handler with native/install.ps1 from the project folder.',
+      modelsHintUnix: 'macOS and Linux: install the handler with bash native/install.sh from the project folder.',
+      modelsHintAndroid: 'Automatic solving is not available on Android: you can pass the captcha by hand.',
       trustLegend: 'Site rating',
       trustHint: 'Sites from the repository get a rating and are sorted: community-listed first, then unverified, then disputed and malware. A community-listed mark is not a guarantee of safety. Add your own domains — they take priority over the shared list.',
       trusted: 'Mark as "in your list"',
@@ -131,6 +140,9 @@
       modelsOk: 'Los dos modelos están listos',
       modelsFailed: 'No se pudieron comprobar los modelos:',
       modelsNotInstalled: 'La resolución automática de captchas no está instalada. Es opcional: puedes pasar la captcha a mano. Cómo instalarla está en el README.',
+      modelsHintWin: 'Windows: instala el manejador con native/install.ps1 desde la carpeta del proyecto.',
+      modelsHintUnix: 'macOS y Linux: instala el manejador con bash native/install.sh desde la carpeta del proyecto.',
+      modelsHintAndroid: 'La resolución automática no está disponible en Android: puedes pasar la captcha a mano.',
       trustLegend: 'Clasificación de sitios',
       trustHint: 'Los sitios del repositorio reciben una clasificación y se ordenan: primero «en la lista de la comunidad», luego sin verificar, luego en disputa y malware. La marca «en la lista de la comunidad» no es una garantía de seguridad. Añade tus propios dominios: tienen prioridad sobre la lista compartida.',
       trusted: 'Marcar como «en tu lista»',
@@ -168,6 +180,9 @@
       modelsOk: 'Beide Modelle sind bereit',
       modelsFailed: 'Modelle konnten nicht geprüft werden:',
       modelsNotInstalled: 'Die automatische Captcha-Lösung ist nicht installiert. Das ist optional: Die Captcha geht auch von Hand. Wie man sie installiert, steht in der README.',
+      modelsHintWin: 'Windows: Richte den Handler mit native/install.ps1 aus dem Projektordner ein.',
+      modelsHintUnix: 'macOS und Linux: Richte den Handler mit bash native/install.sh aus dem Projektordner ein.',
+      modelsHintAndroid: 'Automatisches Lösen ist auf Android nicht verfügbar: Die Captcha geht auch von Hand.',
       trustLegend: 'Bewertung der Seiten',
       trustHint: 'Seiten aus dem Repository erhalten eine Bewertung und werden sortiert: zuerst „in der Community-Liste“, dann ungeprüft, dann umstritten und Schadsoftware. Die Markierung „in der Community-Liste“ ist keine Sicherheitsgarantie. Eigene Domains haben Vorrang vor der gemeinsamen Liste.',
       trusted: 'Als „in deiner Liste“ markieren',
@@ -205,6 +220,9 @@
       modelsOk: 'Les deux modèles sont prêts',
       modelsFailed: 'Impossible de vérifier les modèles :',
       modelsNotInstalled: 'La résolution automatique des captchas n’est pas installée. C’est facultatif : vous pouvez passer la captcha à la main. Voir le README pour l’installation.',
+      modelsHintWin: 'Windows : installez le gestionnaire avec native/install.ps1 depuis le dossier du projet.',
+      modelsHintUnix: 'macOS et Linux : installez le gestionnaire avec bash native/install.sh depuis le dossier du projet.',
+      modelsHintAndroid: 'La résolution automatique n’est pas disponible sur Android : vous pouvez passer la captcha à la main.',
       trustLegend: 'Classement des sites',
       trustHint: 'Les sites du dépôt reçoivent un classement et sont triés : d’abord « sur la liste communautaire », puis non vérifiés, puis contestés et maliciels. La mention « sur la liste communautaire » ne garantit pas la sécurité. Ajoutez vos propres domaines : ils priment sur la liste commune.',
       trusted: 'Marquer comme « dans votre liste »',
@@ -242,6 +260,9 @@
       modelsOk: 'Os dois modelos estão prontos',
       modelsFailed: 'Não foi possível verificar os modelos:',
       modelsNotInstalled: 'A resolução automática de captchas não está instalada. Isso é opcional: dá para passar a captcha à mão. Veja o README para instalar.',
+      modelsHintWin: 'Windows: instale o manipulador com native/install.ps1 na pasta do projeto.',
+      modelsHintUnix: 'macOS e Linux: instale o manipulador com bash native/install.sh na pasta do projeto.',
+      modelsHintAndroid: 'A resolução automática não está disponível no Android: dá para passar a captcha à mão.',
       trustLegend: 'Classificação dos sites',
       trustHint: 'Sites do repositório recebem uma classificação e são ordenados: primeiro «na lista da comunidade», depois não verificados, depois em disputa e malware. A marca «na lista da comunidade» não garante segurança. Adicione seus próprios domínios: eles têm prioridade sobre a lista compartilhada.',
       trusted: 'Marcar como «na sua lista»',
@@ -267,14 +288,30 @@
   };
 
   const $ = (id) => document.getElementById(id);
+  let osKind = 'unknown';
+  const detectOs = (info) => {
+    const ua = navigator.userAgent || '';
+    if ((info && info.os === 'android') || ua.includes('Android')) return 'android';
+    if ((info && info.os === 'win') || ua.includes('Windows')) return 'win';
+    if (info && ['mac', 'linux', 'openbsd', 'cros'].includes(info.os)) return 'unix';
+    if (['Mac', 'Linux', 'X11'].some((s) => ua.includes(s))) return 'unix';
+    return 'unknown';
+  };
   const platform = api.runtime.getPlatformInfo ? api.runtime.getPlatformInfo() : Promise.resolve(null);
   platform.then((info) => {
-    if ((info && info.os === 'android') || (!info && (navigator.userAgent || '').includes('Android'))) {
-      document.body.classList.add('android');
-    }
+    osKind = detectOs(info);
+    if (osKind === 'android') document.body.classList.add('android');
   }).catch(() => {
-    if ((navigator.userAgent || '').includes('Android')) document.body.classList.add('android');
+    osKind = detectOs(null);
+    if (osKind === 'android') document.body.classList.add('android');
   });
+  // The install hint only makes sense once the platform is known; without it the raw error stays as is.
+  const modelsHint = (t) => {
+    if (osKind === 'android') return t.modelsHintAndroid;
+    if (osKind === 'win') return t.modelsHintWin;
+    if (osKind === 'unix') return t.modelsHintUnix;
+    return '';
+  };
   let lang = 'en';
   let lastChoice;
   let sharedCount = 0;
@@ -340,11 +377,22 @@
   $('test-models').addEventListener('click', async () => {
     const t = I18N[lang];
     $('model-status').textContent = t.modelsLoading;
+    // getPlatformInfo resolves in a microtask, so by the first click the OS is known.
+    await platform;
+    const hint = modelsHint(t);
     try {
       const result = await api.runtime.sendMessage({ type: 'captchaTest' });
-      $('model-status').textContent = result?.ok ? t.modelsOk : result?.notInstalled ? t.modelsNotInstalled : (result?.error || t.modelsFailed);
+      if (result?.ok) {
+        $('model-status').textContent = t.modelsOk;
+      } else {
+        let text = result?.notInstalled ? t.modelsNotInstalled : (result?.error || t.modelsFailed);
+        if (hint) text += '\n' + hint;
+        $('model-status').textContent = text;
+      }
     } catch (error) {
-      $('model-status').textContent = t.modelsFailed + ' ' + error.message;
+      let text = t.modelsFailed + ' ' + error.message;
+      if (hint) text += '\n' + hint;
+      $('model-status').textContent = text;
     }
   });
 
