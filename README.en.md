@@ -14,10 +14,10 @@ The official build for Firefox and Firefox for Android is on Mozilla Add-ons: [G
 
 | Browser | File | How to install |
 | --- | --- | --- |
-| Firefox 128+ | [addons.mozilla.org](https://addons.mozilla.org/en/firefox/addon/949da090a9094867b2b3/) | Open the page and click **Add to Firefox**. |
+| Firefox 140+ | [addons.mozilla.org](https://addons.mozilla.org/en/firefox/addon/949da090a9094867b2b3/) | Open the page and click **Add to Firefox**. |
 | Firefox for Android 142+ | [addons.mozilla.org](https://addons.mozilla.org/en/firefox/addon/949da090a9094867b2b3/) | Open the page in Firefox on your phone and click **Add to Firefox**. |
 | Chrome, Edge, Brave, Opera, Vivaldi, Yandex Browser | `google-unlocked-<version>-chrome.zip` | Unpack into a permanent folder, enable **Developer mode** on the extensions page and click **Load unpacked**. |
-| Firefox Nightly / Developer Edition | `google-unlocked-<version>.xpi` | Unsigned build with self-updates: set `xpinstall.signatures.required` to `false` in `about:config`. The AMO build is usually more convenient. |
+| Firefox Nightly / Developer Edition | `google-unlocked-<version>.xpi` | Unsigned build with self-updates: set `xpinstall.signatures.required` to `false` in `about:config`. The AMO build is usually more convenient. This file carries an `update_url` and must **not** be uploaded to addons.mozilla.org — use the dedicated AMO build for that. |
 | Tampermonkey, Violentmonkey | `google-unlocked.user.js` | Open the file in the userscript manager and confirm the installation. A simplified variant without captcha solving. |
 
 Every file in Releases is built from the tag automatically, with SHA-256 checksums next to it (`SHA256SUMS.txt`). If any version older than 2.4.3 was installed, remove it first: 2.4.3 has a different ID and settings are not carried over.

@@ -13,10 +13,10 @@
 
 | Браузер | Файл | Как поставить |
 | --- | --- | --- |
-| Firefox 128+ | [addons.mozilla.org](https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/) | Откройте страницу и нажмите **«Добавить в Firefox»**. |
+| Firefox 140+ | [addons.mozilla.org](https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/) | Откройте страницу и нажмите **«Добавить в Firefox»**. |
 | Firefox для Android 142+ | [addons.mozilla.org](https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/) | Откройте страницу в Firefox на телефоне и нажмите **«Добавить в Firefox»**. |
 | Chrome, Edge, Brave, Opera, Vivaldi, Яндекс Браузер | `google-unlocked-<версия>-chrome.zip` | Распакуйте в постоянную папку, включите **«Режим разработчика»** на странице расширений и нажмите **«Загрузить распакованное»**. |
-| Firefox Nightly / Developer Edition | `google-unlocked-<версия>.xpi` | Неподписанная сборка с автообновлением: `xpinstall.signatures.required` = `false` в `about:config`. Обычно удобнее сборка с addons.mozilla.org. |
+| Firefox Nightly / Developer Edition | `google-unlocked-<версия>.xpi` | Неподписанная сборка с автообновлением: `xpinstall.signatures.required` = `false` в `about:config`. Обычно удобнее сборка с addons.mozilla.org. Этот файл с `update_url` **нельзя** заливать на addons.mozilla.org — для этого там есть своя сборка. |
 | Tampermonkey, Violentmonkey | `google-unlocked.user.js` | Откройте файл в менеджере и подтвердите установку. Упрощённый вариант без автокапчи. |
 
 Все файлы в Releases собираются из тега автоматически, рядом лежат SHA-256 (`SHA256SUMS.txt`). Если стояла версия до 2.4.3, сначала удалите её: в 2.4.3 другой ID, настройки не переносятся.

@@ -42,4 +42,6 @@ function pack(srcDir, outFile) {
 }
 
 pack(selfDir, p('dist', `google-unlocked-${pkg.version}.xpi`));
+// The AMO build is the plain Firefox one: Mozilla hosts updates there, so it must carry no update_url.
+pack(p('dist/firefox'), p('dist', `google-unlocked-${pkg.version}-amo.xpi`));
 pack(p('dist/chrome'), p('dist', `google-unlocked-${pkg.version}-chrome.zip`));

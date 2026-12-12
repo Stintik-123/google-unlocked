@@ -43,12 +43,19 @@ jobs:
         if: runner.os != 'Windows'
         shell: bash
         run: |
-          unzip -t dist/google-unlocked-*.xpi
-          unzip -t dist/google-unlocked-*-chrome.zip
           version="$(node -p "require('./package.json').version")"
-          unzip -p dist/google-unlocked-*.xpi manifest.json | grep -qF "\"version\": \"$version\","
-          unzip -l dist/google-unlocked-*.xpi | grep -q " core.js$"
-          unzip -l dist/google-unlocked-*.xpi | grep -q " manifest.json$"
+          xpi="dist/google-unlocked-$version.xpi"
+          amo="dist/google-unlocked-$version-amo.xpi"
+          unzip -t "$xpi" "$amo"
+          unzip -t dist/google-unlocked-*-chrome.zip
+          unzip -p "$xpi" manifest.json | grep -qF "\"version\": \"$version\","
+          unzip -p "$amo" manifest.json | grep -qF "\"version\": \"$version\","
+          if unzip -p "$amo" manifest.json | grep -q update_url; then
+            echo "::error::the AMO build must not carry update_url"
+            exit 1
+          fi
+          unzip -l "$xpi" | grep -q " core.js$"
+          unzip -l "$xpi" | grep -q " manifest.json$"
           unzip -l dist/google-unlocked-*-chrome.zip | grep -q " manifest.json$"
           grep -qE "^// @version[[:space:]]+$version" dist/google-unlocked.user.js
 

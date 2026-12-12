@@ -22,7 +22,13 @@
    git push origin main vX.Y.Z
    ```
 4. Workflow [release.yml](../.github/workflows/release.yml) соберёт из тега и опубликует релиз: тесты, сборка, проверка «тег = версия манифеста», SHA-256, `gh release create --generate-notes --verify-tag`. От текста релиза ничего писать не нужно — заметки генерируются из коммитов.
-5. После публикации в релизе будут: `google-unlocked-X.Y.Z.xpi`, `google-unlocked-X.Y.Z-chrome.zip`, `google-unlocked.user.js`, `updates.json`, `SHA256SUMS.txt`.
+5. После публикации в релизе будут: `google-unlocked-X.Y.Z.xpi`, `google-unlocked-X.Y.Z-amo.xpi`, `google-unlocked-X.Y.Z-chrome.zip`, `google-unlocked.user.js`, `updates.json`, `SHA256SUMS.txt`.
+
+## Загрузка на addons.mozilla.org
+
+- На AMO загружается **`google-unlocked-X.Y.Z-amo.xpi`** — сборка без `update_url`. Mozilla сама раздаёт обновления, и AMO отклоняет манифест с `update_url` (ошибка `"update_url" is not allowed`).
+- `google-unlocked-X.Y.Z.xpi` (без суффикса) — self-hosted-сборка с автообновлением через `updates.json` на GitHub Releases. Её заливать на AMO нельзя.
+- При загрузке версии на AMO в разделе Compatibility включите и **Firefox** (минимум 140), и **Firefox for Android** (минимум 142) — иначе расширение пропадёт из каталога для Android.
 
 ## Если что-то пошло не так
 

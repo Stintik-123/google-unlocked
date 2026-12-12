@@ -61,3 +61,13 @@ test('self-distributed archives are named google-unlocked-<version>.<ext>', (t) 
   assert.ok(fs.existsSync(path.join(dist, `google-unlocked-${pkg.version}.xpi`)), 'xpi has an unexpected name');
   assert.ok(fs.existsSync(path.join(dist, `google-unlocked-${pkg.version}-chrome.zip`)), 'chrome zip has an unexpected name');
 });
+
+test('the AMO xpi has no update_url, the self-distributed one does', async (t) => {
+  if (!hasDist) return skipNoDist(t);
+  const { SELF_UPDATE_URL } = await import('../build-lib.mjs');
+  const amo = JSON.parse(read(`dist/firefox/manifest.json`));
+  assert.strictEqual(amo.browser_specific_settings.gecko.update_url, undefined);
+  const self = JSON.parse(read(`dist/firefox-selfdist/manifest.json`));
+  assert.strictEqual(self.browser_specific_settings.gecko.update_url, SELF_UPDATE_URL);
+  assert.ok(fs.existsSync(path.join(dist, `google-unlocked-${pkg.version}-amo.xpi`)), 'amo xpi has an unexpected name');
+});
