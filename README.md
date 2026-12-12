@@ -6,9 +6,6 @@
 
 [![Скачивания](https://img.shields.io/github/downloads/Stintik-123/google-unlocked/total?label=%D1%81%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F&color=4caf50)](https://github.com/Stintik-123/google-unlocked/releases)
 [![Версия](https://img.shields.io/github/v/release/Stintik-123/google-unlocked?label=%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&color=ff9800)](https://github.com/Stintik-123/google-unlocked/releases/latest)
-[![Telegram](https://img.shields.io/badge/Telegram-%40magerdev1-26A5E4?logo=telegram&logoColor=white)](https://t.me/magerdev1)
-
-Новости и обновления — в Telegram-канале [@magerdev1](https://t.me/magerdev1).
 
 ## Установка
 
