@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release (e.g. 2.5.1). Must match package.json, manifest and userscript.'
+        required: true
+        type: string
 
 permissions: {}
 
@@ -12,6 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      tag: ${{ steps.meta.outputs.tag }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -21,21 +30,37 @@ jobs:
         with:
           node-version: 22
 
-      - name: Check that the tag matches the version in the manifest, package.json and the userscript
+      - name: Resolve version and tag
+        id: meta
         run: |
-          version="$(node -p "require('./extension/manifest.template.json').version")"
-          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
-            echo "::error::tag $GITHUB_REF_NAME does not match manifest version $version"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            version="${{ inputs.version }}"
+            version="${version#v}"
+            tag="v$version"
+          else
+            tag="$GITHUB_REF_NAME"
+            version="${tag#v}"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "Resolved version=$version tag=$tag"
+
+      - name: Check that the version matches the manifest, package.json and the userscript
+        run: |
+          version="${{ steps.meta.outputs.version }}"
+          expected="$(node -p "require('./extension/manifest.template.json').version")"
+          if [ "$expected" != "$version" ]; then
+            echo "::error::requested version $version does not match manifest version $expected"
             exit 1
           fi
           pkg="$(node -p "require('./package.json').version")"
           if [ "$pkg" != "$version" ]; then
-            echo "::error::package.json version $pkg does not match manifest version $version"
+            echo "::error::package.json version $pkg does not match version $version"
             exit 1
           fi
           script="$(grep -oE '^// @version[[:space:]]+[0-9.]+' userscript/header.js | awk '{print $3}')"
           if [ "$script" != "$version" ]; then
-            echo "::error::userscript version $script does not match manifest version $version"
+            echo "::error::userscript version $script does not match version $version"
             exit 1
           fi
 
@@ -85,15 +110,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" \
+          tag="${{ needs.build.outputs.tag }}"
+          gh release create "$tag" \
             dist/google-unlocked-*.xpi \
             dist/google-unlocked-*-chrome.zip \
             dist/google-unlocked.user.js \
             dist/updates.json \
             dist/SHA256SUMS.txt \
-            --title "Google Unlocked ${GITHUB_REF_NAME}" \
-            --generate-notes \
-            --verify-tag
+            --title "Google Unlocked $tag" \
+            --notes "" \
+            --target "${{ github.sha }}"
 
   safari:
     needs: build
