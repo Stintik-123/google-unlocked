@@ -49,9 +49,11 @@ fi
 # Печатаем только те, что реально существуют.
 firefox_dirs() {
     if [ "$(uname -s)" = 'Darwin' ]; then
-        echo "$HOME/Library/Mozilla/NativeMessagingHosts"
+        echo "$HOME/Library/Application Support/Mozilla/NativeMessagingHosts"
+        echo "$HOME/Library/Application Support/zen/NativeMessagingHosts"
     else
         echo "$HOME/.mozilla/native-messaging-hosts"
+        echo "$HOME/.zen/native-messaging-hosts"
     fi
 }
 
@@ -59,16 +61,21 @@ chromium_dirs() {
     if [ "$(uname -s)" = 'Darwin' ]; then
         local base="$HOME/Library/Application Support"
         local d
-        for d in 'Google/Chrome' 'Microsoft Edge' 'BraveSoftware/Brave-Browser' 'Opera' 'com.opera.Opera' 'Vivaldi'; do
+        for d in 'Google/Chrome' 'Microsoft Edge' 'BraveSoftware/Brave-Browser' 'Opera' 'com.opera.Opera' 'Vivaldi' 'Yandex' 'net.imput.helium'; do
             echo "$base/$d/NativeMessagingHosts"
         done
     else
         local base="$HOME/.config"
         local d
-        for d in google-chrome chromium microsoft-edge 'BraveSoftware/Brave-Browser' opera vivaldi yandex-browser; do
+        for d in google-chrome chromium microsoft-edge 'BraveSoftware/Brave-Browser' opera vivaldi yandex-browser net.imput.helium; do
             echo "$base/$d/NativeMessagingHosts"
         done
     fi
+}
+
+all_dirs() {
+    firefox_dirs
+    chromium_dirs
 }
 
 # JSON-строка из аргумента: экранируем \ и "
@@ -111,12 +118,14 @@ EOF
 # Удаление manifest'ов из всех стандартных каталогов + host.sh.
 if [ "$UNINSTALL" -eq 1 ]; then
     removed=0
-    for dir in "$(firefox_dirs)" $(chromium_dirs); do
+    while IFS= read -r dir; do
         if [ -f "$dir/$HOST_NAME.json" ]; then
             rm -f "$dir/$HOST_NAME.json"
             removed=$((removed + 1))
         fi
-    done
+    done <<EOF
+$(all_dirs)
+EOF
     rm -f "$HOST_SH"
     echo "Удалено manifest'ов: $removed, host.sh удалён."
     exit 0
@@ -162,12 +171,16 @@ install_manifest() {
     installed+=("$dir/$HOST_NAME.json")
 }
 
-for dir in $(firefox_dirs); do
+while IFS= read -r dir; do
     install_manifest "$firefox_manifest" "$dir" || echo "Не удалось установить manifest в $dir" >&2
-done
-for dir in $(chromium_dirs); do
+done <<EOF
+$(firefox_dirs)
+EOF
+while IFS= read -r dir; do
     install_manifest "$chrome_manifest" "$dir" || echo "Не удалось установить manifest в $dir" >&2
-done
+done <<EOF
+$(chromium_dirs)
+EOF
 rm -f "$firefox_manifest" "$chrome_manifest"
 
 # 4. Итог.

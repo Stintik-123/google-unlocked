@@ -2,7 +2,7 @@
 
 Русский · [English](README.en.md)
 
-Расширение для Firefox (включая Android), Chrome, Edge, Brave, Opera и Vivaldi. Показывает в Google домены, удалённые из выдачи по жалобам DMCA: читает ссылки на жалобы Lumen, собирает домены и добавляет ссылки для поиска по каждому сайту. Результаты сохраняются в кэше на 30 дней.
+Расширение для Firefox (включая Android), Chrome, Edge, Brave, Opera, Vivaldi, Яндекс Браузера, Helium и Zen. Показывает в Google домены, удалённые из выдачи по жалобам DMCA: читает ссылки на жалобы Lumen, собирает домены и добавляет ссылки для поиска по каждому сайту. Результаты сохраняются в кэше на 30 дней.
 
 [![Скачивания](https://img.shields.io/github/downloads/Stintik-123/google-unlocked/total?label=%D1%81%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F&color=4caf50)](https://github.com/Stintik-123/google-unlocked/releases)
 [![Версия](https://img.shields.io/github/v/release/Stintik-123/google-unlocked?label=%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&color=ff9800)](https://github.com/Stintik-123/google-unlocked/releases/latest)
@@ -15,7 +15,8 @@
 | --- | --- | --- |
 | Firefox 140+ | [addons.mozilla.org](https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/) | Откройте страницу и нажмите **«Добавить в Firefox»**. |
 | Firefox для Android 142+ | [addons.mozilla.org](https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/) | Откройте страницу в Firefox на телефоне и нажмите **«Добавить в Firefox»**. |
-| Chrome, Edge, Brave, Opera, Vivaldi, Яндекс Браузер | `google-unlocked-<версия>-chrome.zip` | Распакуйте в постоянную папку, включите **«Режим разработчика»** на странице расширений и нажмите **«Загрузить распакованное»**. |
+| Chrome, Edge, Brave, Opera, Vivaldi, Яндекс Браузер, Helium | `google-unlocked-<версия>-chrome.zip` | Распакуйте в постоянную папку, включите **«Режим разработчика»** на странице расширений и нажмите **«Загрузить распакованное»**. |
+| Zen Browser | сборка с [addons.mozilla.org](https://addons.mozilla.org/ru/firefox/addon/949da090a9094867b2b3/) или `google-unlocked-<версия>.xpi` | Откройте `about:addons` → шестерёнка → **«Установить дополнение из файла»** и выберите `.xpi`. Если неподписанный `.xpi` не ставится, включите `xpinstall.signatures.required` = `false` в `about:config` или установите сборку с addons.mozilla.org. |
 | Firefox Nightly / Developer Edition | `google-unlocked-<версия>.xpi` | Неподписанная сборка с автообновлением: `xpinstall.signatures.required` = `false` в `about:config`. Обычно удобнее сборка с addons.mozilla.org. Этот файл с `update_url` **нельзя** заливать на addons.mozilla.org — для этого там есть своя сборка. |
 | Tampermonkey, Violentmonkey | `google-unlocked.user.js` | Откройте файл в менеджере и подтвердите установку. Упрощённый вариант без автокапчи. |
 
@@ -32,7 +33,7 @@
 | Windows 10/11 | `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\native\install.ps1` из корня проекта (нужен Python 3.12+) |
 | macOS, Linux | `bash native/install.sh` из корня проекта (нужен Python 3.10+) |
 
-Установщик создаст окружение, поставит зависимости и зарегистрирует обработчик для установленных браузеров — Firefox, Chrome, Edge, Brave, Opera, Vivaldi и Яндекс Браузера. Права администратора не нужны. Затем откройте настройки расширения и нажмите **«Проверить модели»** — должно появиться «Обе модели готовы к работе». После переноса папки проекта запустите установщик заново.
+Установщик создаст окружение, поставит зависимости и зарегистрирует обработчик для установленных браузеров — Firefox, Zen, Chrome, Chromium, Edge, Brave, Opera, Vivaldi, Яндекс Браузера и Helium. Права администратора не нужны. Затем откройте настройки расширения и нажмите **«Проверить модели»** — должно появиться «Обе модели готовы к работе». После переноса папки проекта запустите установщик заново. Для Helium на Linux и macOS манифест кладётся в его каталог `net.imput.helium`, а на Windows Helium читает ключ Chromium; Zen читает каталоги Mozilla, туда манифест тоже ставится.
 
 На Android Native Messaging недоступен — капча решается вручную.
 

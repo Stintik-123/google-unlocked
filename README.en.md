@@ -2,7 +2,7 @@
 
 [Русская версия](README.md) · English
 
-An extension for Firefox (including Android), Chrome, Edge, Brave, Opera and Vivaldi. In Google results it shows the domains removed because of DMCA complaints: it reads the links to the Lumen complaints, collects the domains and adds a search link for each site. Results are cached for 30 days.
+An extension for Firefox (including Android), Chrome, Edge, Brave, Opera, Vivaldi, Yandex Browser, Helium and Zen. In Google results it shows the domains removed because of DMCA complaints: it reads the links to the Lumen complaints, collects the domains and adds a search link for each site. Results are cached for 30 days.
 
 [![Downloads](https://img.shields.io/github/downloads/Stintik-123/google-unlocked/total?label=downloads&color=4caf50)](https://github.com/Stintik-123/google-unlocked/releases)
 [![Version](https://img.shields.io/github/v/release/Stintik-123/google-unlocked?label=version&color=ff9800)](https://github.com/Stintik-123/google-unlocked/releases/latest)
@@ -16,7 +16,8 @@ The official build for Firefox and Firefox for Android is on Mozilla Add-ons: [G
 | --- | --- | --- |
 | Firefox 140+ | [addons.mozilla.org](https://addons.mozilla.org/en/firefox/addon/949da090a9094867b2b3/) | Open the page and click **Add to Firefox**. |
 | Firefox for Android 142+ | [addons.mozilla.org](https://addons.mozilla.org/en/firefox/addon/949da090a9094867b2b3/) | Open the page in Firefox on your phone and click **Add to Firefox**. |
-| Chrome, Edge, Brave, Opera, Vivaldi, Yandex Browser | `google-unlocked-<version>-chrome.zip` | Unpack into a permanent folder, enable **Developer mode** on the extensions page and click **Load unpacked**. |
+| Chrome, Edge, Brave, Opera, Vivaldi, Yandex Browser, Helium | `google-unlocked-<version>-chrome.zip` | Unpack into a permanent folder, enable **Developer mode** on the extensions page and click **Load unpacked**. |
+| Zen Browser | the [addons.mozilla.org](https://addons.mozilla.org/en/firefox/addon/949da090a9094867b2b3/) build or `google-unlocked-<version>.xpi` | Open `about:addons` → gear icon → **Install Add-on From File** and pick the `.xpi`. If Zen refuses an unsigned `.xpi`, set `xpinstall.signatures.required` to `false` in `about:config` or install the build from addons.mozilla.org. |
 | Firefox Nightly / Developer Edition | `google-unlocked-<version>.xpi` | Unsigned build with self-updates: set `xpinstall.signatures.required` to `false` in `about:config`. The AMO build is usually more convenient. This file carries an `update_url` and must **not** be uploaded to addons.mozilla.org — use the dedicated AMO build for that. |
 | Tampermonkey, Violentmonkey | `google-unlocked.user.js` | Open the file in the userscript manager and confirm the installation. A simplified variant without captcha solving. |
 
@@ -33,7 +34,7 @@ An optional feature: a local Python host recognizes the reCAPTCHA on the Lumen p
 | Windows 10/11 | `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\native\install.ps1` from the project root (Python 3.12+ required) |
 | macOS, Linux | `bash native/install.sh` from the project root (Python 3.10+ required) |
 
-The installer creates the environment, installs the dependencies and registers the host for the installed browsers — Firefox, Chrome, Edge, Brave, Opera, Vivaldi and Yandex Browser. No administrator rights needed. Then open the extension settings and press **Test models** — it should say both models are ready. If you move the project folder, run the installer again.
+The installer creates the environment, installs the dependencies and registers the host for the installed browsers — Firefox, Zen, Chrome, Chromium, Edge, Brave, Opera, Vivaldi, Yandex Browser and Helium. No administrator rights needed. Then open the extension settings and press **Test models** — it should say both models are ready. If you move the project folder, run the installer again. On Linux and macOS the Helium manifest goes to its `net.imput.helium` directory, while on Windows Helium reads the Chromium key; Zen reads the Mozilla directories, where the manifest is installed too.
 
 On Android Native Messaging is unavailable — the captcha is solved manually.
 
